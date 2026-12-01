@@ -1,7 +1,7 @@
 {
  "kind": "procedure",
  "date": "2026-11-28",
- "model": "deepseek-flash",
+ "model": "eval-api",
  "family": "families/mbpp-test60",
  "order": "base-first",
  "base": {
@@ -241,7 +241,7 @@
    },
    "mbpp_235": {
     "pass": false,
-    "err": "\"/home/vault/.hermes/cache/scratch/ie-j65at960/test_mbpp_235.py\", line 13, in test_cases\n    assert even_bit_set_number(10) == 10\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    "err": "\"scratch/ie-j65at960/test_mbpp_235.py\", line 13, in test_cases\n    assert even_bit_set_number(10) == 10\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
    },
    "mbpp_237": {
     "pass": false,
@@ -253,7 +253,7 @@
    },
    "mbpp_239": {
     "pass": false,
-    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (/home/vault/.hermes/cache/scratch/ie-dtzf9j15/solution.py)\n"
+    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (scratch/ie-dtzf9j15/solution.py)\n"
    },
    "mbpp_240": {
     "pass": true,
@@ -275,7 +275,7 @@
    },
    "mbpp_109": {
     "pass": false,
-    "err": "e/vault/.hermes/cache/scratch/ie-7qv2xdwe/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (/home/vault/.hermes/cache/scratch/ie-7qv2xdwe/solution.py)\n"
+    "err": "e/vault/.hermes/cache/scratch/ie-7qv2xdwe/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (scratch/ie-7qv2xdwe/solution.py)\n"
    },
    "mbpp_111": {
     "pass": true,
@@ -483,7 +483,7 @@
    },
    "mbpp_235": {
     "pass": false,
-    "err": "/cache/scratch/ie-3tdenucj/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (/home/vault/.hermes/cache/scratch/ie-3tdenucj/solution.py)\n"
+    "err": "/cache/scratch/ie-3tdenucj/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (scratch/ie-3tdenucj/solution.py)\n"
    },
    "mbpp_237": {
     "pass": false,
@@ -495,7 +495,7 @@
    },
    "mbpp_239": {
     "pass": false,
-    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (/home/vault/.hermes/cache/scratch/ie-clwvn56m/solution.py)\n"
+    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (scratch/ie-clwvn56m/solution.py)\n"
    },
    "mbpp_240": {
     "pass": true,

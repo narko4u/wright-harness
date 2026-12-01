@@ -11,6 +11,6 @@
  "prompt_tokens": 168919,
  "completion_tokens": 498536,
  "minutes": 47.4,
- "model": "deepseek-flash",
+ "model": "eval-api",
  "best_score_source": "run_log.txt max aggregate, backfilled after the run"
 }

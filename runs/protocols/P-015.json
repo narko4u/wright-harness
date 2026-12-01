@@ -3,7 +3,7 @@
  "written_at": "2026-11-29T14:27:41Z",
  "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
  "family": "families/bank-hard",
- "hypothesis": "distillation from DeepSeek Flash into Qwen3-4B via QLoRA raises paired bank score without shrinking pass@8",
+ "hypothesis": "distillation from a hosted API model into Qwen3-4B via QLoRA raises paired bank score without shrinking pass@8",
  "primary_metric": "paired pass@1 and pass@8 on the same 644 items",
  "decision_rule": "adopt only if the paired gain is at least 3 points and pass@8 does not fall",
  "spend_cap_usd": 20.0,

@@ -2,7 +2,7 @@
   "kind": "weights",
   "date": "2026-11-28",
   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-  "adapter": "/home/vault/work/rlvr-1.5b",
+  "adapter": "./work/rlvr-1.5b",
   "family": "families/mbpp-hold60",
   "order": "base-first",
   "base": {

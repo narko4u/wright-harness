@@ -1,7 +1,7 @@
 {
  "schema": "ttb5/ab-report/0.1",
  "at": "2026-11-27T09:27:25Z",
- "model": "deepseek-flash",
+ "model": "eval-api",
  "tasks": 50,
  "samples_per_task": 3,
  "baseline": {

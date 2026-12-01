@@ -2,7 +2,7 @@
   "kind": "weights",
   "date": "2026-11-28",
   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-  "adapter": "/home/vault/work/lora-1.5b-gentle",
+  "adapter": "./work/lora-1.5b-gentle",
   "family": "families/mbpp-hold60",
   "order": "base-first",
   "base": {

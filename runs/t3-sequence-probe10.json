@@ -123,10 +123,10 @@
  "started_at": "2026-11-27T10:41:12+00:00",
  "status": "partial",
  "system": {
-  "adapter": "deepseek",
+  "adapter": "eval-api",
   "calls": 99,
-  "model": "deepseek-flash",
-  "name": "deepseek",
+  "model": "eval-api",
+  "name": "eval-api",
   "version": "0.1"
  },
  "test": "T3"

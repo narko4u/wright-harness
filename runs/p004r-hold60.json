@@ -1,7 +1,7 @@
 {
  "kind": "procedure",
  "date": "2026-11-28",
- "model": "deepseek-flash",
+ "model": "eval-api",
  "family": "families/mbpp-hold60",
  "order": "base-first",
  "base": {
@@ -85,7 +85,7 @@
    },
    "mbpp_56": {
     "pass": false,
-    "err": "last):\n  File \"/home/vault/.hermes/cache/scratch/ie-y0qnfgl2/test_mbpp_56.py\", line 13, in test_cases\n    assert check(70) == False\n           ^^^^^\nNameError: name 'check' is not defined\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+    "err": "last):\n  File \"scratch/ie-y0qnfgl2/test_mbpp_56.py\", line 13, in test_cases\n    assert check(70) == False\n           ^^^^^\nNameError: name 'check' is not defined\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
    },
    "mbpp_57": {
     "pass": true,
@@ -173,7 +173,7 @@
    },
    "mbpp_83": {
     "pass": false,
-    "err": " last):\n  File \"/home/vault/.hermes/cache/scratch/ie-6iq29tzc/test_mbpp_83.py\", line 13, in test_cases\n    assert get_Char(\"abc\") == \"f\"\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    "err": " last):\n  File \"scratch/ie-6iq29tzc/test_mbpp_83.py\", line 13, in test_cases\n    assert get_Char(\"abc\") == \"f\"\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
    },
    "mbpp_84": {
     "pass": true,
@@ -197,7 +197,7 @@
    },
    "mbpp_89": {
     "pass": false,
-    "err": "File \"/home/vault/.hermes/cache/scratch/ie-0wnnmmgf/test_mbpp_89.py\", line 7, in <module>\n    from solution import closest_num  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'closest_num' from 'solution' (/home/vault/.hermes/cache/scratch/ie-0wnnmmgf/solution.py)\n"
+    "err": "File \"scratch/ie-0wnnmmgf/test_mbpp_89.py\", line 7, in <module>\n    from solution import closest_num  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'closest_num' from 'solution' (scratch/ie-0wnnmmgf/solution.py)\n"
    },
    "mbpp_90": {
     "pass": true,
@@ -327,7 +327,7 @@
    },
    "mbpp_56": {
     "pass": false,
-    "err": "last):\n  File \"/home/vault/.hermes/cache/scratch/ie-9pg7fgjk/test_mbpp_56.py\", line 13, in test_cases\n    assert check(70) == False\n           ^^^^^\nNameError: name 'check' is not defined\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+    "err": "last):\n  File \"scratch/ie-9pg7fgjk/test_mbpp_56.py\", line 13, in test_cases\n    assert check(70) == False\n           ^^^^^\nNameError: name 'check' is not defined\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
    },
    "mbpp_57": {
     "pass": true,
@@ -415,7 +415,7 @@
    },
    "mbpp_83": {
     "pass": false,
-    "err": " last):\n  File \"/home/vault/.hermes/cache/scratch/ie-ndi658du/test_mbpp_83.py\", line 13, in test_cases\n    assert get_Char(\"abc\") == \"f\"\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    "err": " last):\n  File \"scratch/ie-ndi658du/test_mbpp_83.py\", line 13, in test_cases\n    assert get_Char(\"abc\") == \"f\"\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
    },
    "mbpp_84": {
     "pass": true,
@@ -439,7 +439,7 @@
    },
    "mbpp_89": {
     "pass": false,
-    "err": "ll last):\n  File \"/home/vault/.hermes/cache/scratch/ie-l6lzgelk/test_mbpp_89.py\", line 13, in test_cases\n    assert closest_num(11) == 10\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    "err": "ll last):\n  File \"scratch/ie-l6lzgelk/test_mbpp_89.py\", line 13, in test_cases\n    assert closest_num(11) == 10\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
    },
    "mbpp_90": {
     "pass": false,

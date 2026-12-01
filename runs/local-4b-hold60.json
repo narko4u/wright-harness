@@ -70,5 +70,5 @@
   "mbpp_104": true,
   "mbpp_105": true
  },
- "note": "4-bit nf4 fp16 compute, greedy decoding, local on Charlie RTX 2050"
+ "note": "4-bit nf4 fp16 compute, greedy decoding, local on a laptop GPU"
 }

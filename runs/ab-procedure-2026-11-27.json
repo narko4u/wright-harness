@@ -1,7 +1,7 @@
 {
  "schema": "ttb5/ab-report/0.1",
  "at": "2026-11-27T09:00:34Z",
- "model": "deepseek-flash",
+ "model": "eval-api",
  "tasks": 50,
  "baseline": {
   "sha256": "sha256:04b034ad0e0aee54bbcef84ddd6ae9eb85451edec9113e253ed2ac87e222930f",

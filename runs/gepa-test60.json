@@ -1,7 +1,7 @@
 {
  "kind": "procedure",
  "date": "2026-11-28",
- "model": "deepseek-flash",
+ "model": "eval-api",
  "family": "families/mbpp-test60",
  "order": "base-first",
  "base": {
@@ -25,7 +25,7 @@
   "base": {
    "mbpp_106": {
     "pass": false,
-    "err": "):\n  File \"/home/vault/.hermes/cache/scratch/ie-1j5s7t3b/test_mbpp_106.py\", line 7, in <module>\n    from solution import add_lists  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'add_lists' from 'solution' (/home/vault/.hermes/cache/scratch/ie-1j5s7t3b/solution.py)\n"
+    "err": "):\n  File \"scratch/ie-1j5s7t3b/test_mbpp_106.py\", line 7, in <module>\n    from solution import add_lists  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'add_lists' from 'solution' (scratch/ie-1j5s7t3b/solution.py)\n"
    },
    "mbpp_108": {
     "pass": true,
@@ -33,7 +33,7 @@
    },
    "mbpp_109": {
     "pass": false,
-    "err": "e/vault/.hermes/cache/scratch/ie-6d58kqdk/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (/home/vault/.hermes/cache/scratch/ie-6d58kqdk/solution.py)\n"
+    "err": "e/vault/.hermes/cache/scratch/ie-6d58kqdk/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (scratch/ie-6d58kqdk/solution.py)\n"
    },
    "mbpp_111": {
     "pass": true,
@@ -41,7 +41,7 @@
    },
    "mbpp_113": {
     "pass": false,
-    "err": "home/vault/.hermes/cache/scratch/ie-gvcg9vbk/test_mbpp_113.py\", line 7, in <module>\n    from solution import check_integer  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'check_integer' from 'solution' (/home/vault/.hermes/cache/scratch/ie-gvcg9vbk/solution.py)\n"
+    "err": "home/vault/.hermes/cache/scratch/ie-gvcg9vbk/test_mbpp_113.py\", line 7, in <module>\n    from solution import check_integer  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'check_integer' from 'solution' (scratch/ie-gvcg9vbk/solution.py)\n"
    },
    "mbpp_115": {
     "pass": true,
@@ -61,15 +61,15 @@
    },
    "mbpp_119": {
     "pass": false,
-    "err": "call last):\n  File \"/home/vault/.hermes/cache/scratch/ie-3p8lop61/test_mbpp_119.py\", line 7, in <module>\n    from solution import search  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'search' from 'solution' (/home/vault/.hermes/cache/scratch/ie-3p8lop61/solution.py)\n"
+    "err": "call last):\n  File \"scratch/ie-3p8lop61/test_mbpp_119.py\", line 7, in <module>\n    from solution import search  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'search' from 'solution' (scratch/ie-3p8lop61/solution.py)\n"
    },
    "mbpp_120": {
     "pass": false,
-    "err": "hermes/cache/scratch/ie-5wrwfqgq/test_mbpp_120.py\", line 7, in <module>\n    from solution import max_product_tuple  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_product_tuple' from 'solution' (/home/vault/.hermes/cache/scratch/ie-5wrwfqgq/solution.py)\n"
+    "err": "hermes/cache/scratch/ie-5wrwfqgq/test_mbpp_120.py\", line 7, in <module>\n    from solution import max_product_tuple  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_product_tuple' from 'solution' (scratch/ie-5wrwfqgq/solution.py)\n"
    },
    "mbpp_123": {
     "pass": false,
-    "err": "che/scratch/ie-0mm4nghl/test_mbpp_123.py\", line 7, in <module>\n    from solution import amicable_numbers_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'amicable_numbers_sum' from 'solution' (/home/vault/.hermes/cache/scratch/ie-0mm4nghl/solution.py)\n"
+    "err": "che/scratch/ie-0mm4nghl/test_mbpp_123.py\", line 7, in <module>\n    from solution import amicable_numbers_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'amicable_numbers_sum' from 'solution' (scratch/ie-0mm4nghl/solution.py)\n"
    },
    "mbpp_124": {
     "pass": false,
@@ -77,7 +77,7 @@
    },
    "mbpp_125": {
     "pass": false,
-    "err": "ile \"/home/vault/.hermes/cache/scratch/ie-cbqaled7/test_mbpp_125.py\", line 7, in <module>\n    from solution import find_length  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_length' from 'solution' (/home/vault/.hermes/cache/scratch/ie-cbqaled7/solution.py)\n"
+    "err": "ile \"scratch/ie-cbqaled7/test_mbpp_125.py\", line 7, in <module>\n    from solution import find_length  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_length' from 'solution' (scratch/ie-cbqaled7/solution.py)\n"
    },
    "mbpp_126": {
     "pass": true,
@@ -93,7 +93,7 @@
    },
    "mbpp_129": {
     "pass": false,
-    "err": "all last):\n  File \"/home/vault/.hermes/cache/scratch/ie-vpk82ylu/test_mbpp_129.py\", line 6, in <module>\n    from solution import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/vault/.hermes/cache/scratch/ie-vpk82ylu/solution.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+    "err": "all last):\n  File \"scratch/ie-vpk82ylu/test_mbpp_129.py\", line 6, in <module>\n    from solution import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"scratch/ie-vpk82ylu/solution.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
    },
    "mbpp_130": {
     "pass": true,
@@ -105,7 +105,7 @@
    },
    "mbpp_132": {
     "pass": false,
-    "err": "  File \"/home/vault/.hermes/cache/scratch/ie-4s6kv7g3/test_mbpp_132.py\", line 7, in <module>\n    from solution import tup_string  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'tup_string' from 'solution' (/home/vault/.hermes/cache/scratch/ie-4s6kv7g3/solution.py)\n"
+    "err": "  File \"scratch/ie-4s6kv7g3/test_mbpp_132.py\", line 7, in <module>\n    from solution import tup_string  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'tup_string' from 'solution' (scratch/ie-4s6kv7g3/solution.py)\n"
    },
    "mbpp_133": {
     "pass": true,
@@ -121,7 +121,7 @@
    },
    "mbpp_138": {
     "pass": false,
-    "err": "ch/ie-ilsr_5zt/test_mbpp_138.py\", line 7, in <module>\n    from solution import is_Sum_Of_Powers_Of_Two  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'is_Sum_Of_Powers_Of_Two' from 'solution' (/home/vault/.hermes/cache/scratch/ie-ilsr_5zt/solution.py)\n"
+    "err": "ch/ie-ilsr_5zt/test_mbpp_138.py\", line 7, in <module>\n    from solution import is_Sum_Of_Powers_Of_Two  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'is_Sum_Of_Powers_Of_Two' from 'solution' (scratch/ie-ilsr_5zt/solution.py)\n"
    },
    "mbpp_139": {
     "pass": true,
@@ -149,7 +149,7 @@
    },
    "mbpp_160": {
     "pass": false,
-    "err": "home/vault/.hermes/cache/scratch/ie-2ospxf9g/test_mbpp_160.py\", line 7, in <module>\n    from solution import find_solution  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_solution' from 'solution' (/home/vault/.hermes/cache/scratch/ie-2ospxf9g/solution.py)\n"
+    "err": "home/vault/.hermes/cache/scratch/ie-2ospxf9g/test_mbpp_160.py\", line 7, in <module>\n    from solution import find_solution  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_solution' from 'solution' (scratch/ie-2ospxf9g/solution.py)\n"
    },
    "mbpp_161": {
     "pass": true,
@@ -165,7 +165,7 @@
    },
    "mbpp_164": {
     "pass": false,
-    "err": "l last):\n  File \"/home/vault/.hermes/cache/scratch/ie-pozbq9ee/test_mbpp_164.py\", line 7, in <module>\n    from solution import div_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'div_sum' from 'solution' (/home/vault/.hermes/cache/scratch/ie-pozbq9ee/solution.py)\n"
+    "err": "l last):\n  File \"scratch/ie-pozbq9ee/test_mbpp_164.py\", line 7, in <module>\n    from solution import div_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'div_sum' from 'solution' (scratch/ie-pozbq9ee/solution.py)\n"
    },
    "mbpp_165": {
     "pass": true,
@@ -185,7 +185,7 @@
    },
    "mbpp_170": {
     "pass": false,
-    "err": "e/vault/.hermes/cache/scratch/ie-707qeect/test_mbpp_170.py\", line 7, in <module>\n    from solution import sum_range_list  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'sum_range_list' from 'solution' (/home/vault/.hermes/cache/scratch/ie-707qeect/solution.py)\n"
+    "err": "e/vault/.hermes/cache/scratch/ie-707qeect/test_mbpp_170.py\", line 7, in <module>\n    from solution import sum_range_list  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'sum_range_list' from 'solution' (scratch/ie-707qeect/solution.py)\n"
    },
    "mbpp_171": {
     "pass": true,
@@ -217,11 +217,11 @@
    },
    "mbpp_228": {
     "pass": false,
-    "err": "_228.py\", line 7, in <module>\n    from solution import all_Bits_Set_In_The_Given_Range  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'all_Bits_Set_In_The_Given_Range' from 'solution' (/home/vault/.hermes/cache/scratch/ie-cnczqons/solution.py)\n"
+    "err": "_228.py\", line 7, in <module>\n    from solution import all_Bits_Set_In_The_Given_Range  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'all_Bits_Set_In_The_Given_Range' from 'solution' (scratch/ie-cnczqons/solution.py)\n"
    },
    "mbpp_229": {
     "pass": false,
-    "err": "t/.hermes/cache/scratch/ie-whkyv271/test_mbpp_229.py\", line 7, in <module>\n    from solution import re_arrange_array  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 're_arrange_array' from 'solution' (/home/vault/.hermes/cache/scratch/ie-whkyv271/solution.py)\n"
+    "err": "t/.hermes/cache/scratch/ie-whkyv271/test_mbpp_229.py\", line 7, in <module>\n    from solution import re_arrange_array  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 're_arrange_array' from 'solution' (scratch/ie-whkyv271/solution.py)\n"
    },
    "mbpp_230": {
     "pass": true,
@@ -241,7 +241,7 @@
    },
    "mbpp_235": {
     "pass": false,
-    "err": "/cache/scratch/ie-6tpfa3s5/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (/home/vault/.hermes/cache/scratch/ie-6tpfa3s5/solution.py)\n"
+    "err": "/cache/scratch/ie-6tpfa3s5/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (scratch/ie-6tpfa3s5/solution.py)\n"
    },
    "mbpp_237": {
     "pass": false,
@@ -253,11 +253,11 @@
    },
    "mbpp_239": {
     "pass": false,
-    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (/home/vault/.hermes/cache/scratch/ie-gr_dggvr/solution.py)\n"
+    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (scratch/ie-gr_dggvr/solution.py)\n"
    },
    "mbpp_240": {
     "pass": false,
-    "err": " \"/home/vault/.hermes/cache/scratch/ie-oje1yjy2/test_mbpp_240.py\", line 7, in <module>\n    from solution import replace_list  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'replace_list' from 'solution' (/home/vault/.hermes/cache/scratch/ie-oje1yjy2/solution.py)\n"
+    "err": " \"scratch/ie-oje1yjy2/test_mbpp_240.py\", line 7, in <module>\n    from solution import replace_list  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'replace_list' from 'solution' (scratch/ie-oje1yjy2/solution.py)\n"
    },
    "mbpp_242": {
     "pass": true,
@@ -267,7 +267,7 @@
   "tuned": {
    "mbpp_106": {
     "pass": false,
-    "err": "):\n  File \"/home/vault/.hermes/cache/scratch/ie-6q30gppv/test_mbpp_106.py\", line 7, in <module>\n    from solution import add_lists  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'add_lists' from 'solution' (/home/vault/.hermes/cache/scratch/ie-6q30gppv/solution.py)\n"
+    "err": "):\n  File \"scratch/ie-6q30gppv/test_mbpp_106.py\", line 7, in <module>\n    from solution import add_lists  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'add_lists' from 'solution' (scratch/ie-6q30gppv/solution.py)\n"
    },
    "mbpp_108": {
     "pass": true,
@@ -275,7 +275,7 @@
    },
    "mbpp_109": {
     "pass": false,
-    "err": "e/vault/.hermes/cache/scratch/ie-rtbdvbps/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (/home/vault/.hermes/cache/scratch/ie-rtbdvbps/solution.py)\n"
+    "err": "e/vault/.hermes/cache/scratch/ie-rtbdvbps/test_mbpp_109.py\", line 7, in <module>\n    from solution import odd_Equivalent  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'odd_Equivalent' from 'solution' (scratch/ie-rtbdvbps/solution.py)\n"
    },
    "mbpp_111": {
     "pass": true,
@@ -303,15 +303,15 @@
    },
    "mbpp_119": {
     "pass": false,
-    "err": "call last):\n  File \"/home/vault/.hermes/cache/scratch/ie-5b4le36g/test_mbpp_119.py\", line 7, in <module>\n    from solution import search  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'search' from 'solution' (/home/vault/.hermes/cache/scratch/ie-5b4le36g/solution.py)\n"
+    "err": "call last):\n  File \"scratch/ie-5b4le36g/test_mbpp_119.py\", line 7, in <module>\n    from solution import search  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'search' from 'solution' (scratch/ie-5b4le36g/solution.py)\n"
    },
    "mbpp_120": {
     "pass": false,
-    "err": "hermes/cache/scratch/ie-duo9vf9v/test_mbpp_120.py\", line 7, in <module>\n    from solution import max_product_tuple  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_product_tuple' from 'solution' (/home/vault/.hermes/cache/scratch/ie-duo9vf9v/solution.py)\n"
+    "err": "hermes/cache/scratch/ie-duo9vf9v/test_mbpp_120.py\", line 7, in <module>\n    from solution import max_product_tuple  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_product_tuple' from 'solution' (scratch/ie-duo9vf9v/solution.py)\n"
    },
    "mbpp_123": {
     "pass": false,
-    "err": "che/scratch/ie-c6e3wd38/test_mbpp_123.py\", line 7, in <module>\n    from solution import amicable_numbers_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'amicable_numbers_sum' from 'solution' (/home/vault/.hermes/cache/scratch/ie-c6e3wd38/solution.py)\n"
+    "err": "che/scratch/ie-c6e3wd38/test_mbpp_123.py\", line 7, in <module>\n    from solution import amicable_numbers_sum  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'amicable_numbers_sum' from 'solution' (scratch/ie-c6e3wd38/solution.py)\n"
    },
    "mbpp_124": {
     "pass": false,
@@ -319,7 +319,7 @@
    },
    "mbpp_125": {
     "pass": false,
-    "err": "ile \"/home/vault/.hermes/cache/scratch/ie-7xfswb7r/test_mbpp_125.py\", line 7, in <module>\n    from solution import find_length  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_length' from 'solution' (/home/vault/.hermes/cache/scratch/ie-7xfswb7r/solution.py)\n"
+    "err": "ile \"scratch/ie-7xfswb7r/test_mbpp_125.py\", line 7, in <module>\n    from solution import find_length  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_length' from 'solution' (scratch/ie-7xfswb7r/solution.py)\n"
    },
    "mbpp_126": {
     "pass": true,
@@ -339,7 +339,7 @@
    },
    "mbpp_130": {
     "pass": false,
-    "err": "ault/.hermes/cache/scratch/ie-ukchdypa/test_mbpp_130.py\", line 7, in <module>\n    from solution import max_occurrences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_occurrences' from 'solution' (/home/vault/.hermes/cache/scratch/ie-ukchdypa/solution.py)\n"
+    "err": "ault/.hermes/cache/scratch/ie-ukchdypa/test_mbpp_130.py\", line 7, in <module>\n    from solution import max_occurrences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'max_occurrences' from 'solution' (scratch/ie-ukchdypa/solution.py)\n"
    },
    "mbpp_131": {
     "pass": true,
@@ -363,7 +363,7 @@
    },
    "mbpp_138": {
     "pass": false,
-    "err": "ch/ie-wlqxtg5y/test_mbpp_138.py\", line 7, in <module>\n    from solution import is_Sum_Of_Powers_Of_Two  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'is_Sum_Of_Powers_Of_Two' from 'solution' (/home/vault/.hermes/cache/scratch/ie-wlqxtg5y/solution.py)\n"
+    "err": "ch/ie-wlqxtg5y/test_mbpp_138.py\", line 7, in <module>\n    from solution import is_Sum_Of_Powers_Of_Two  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'is_Sum_Of_Powers_Of_Two' from 'solution' (scratch/ie-wlqxtg5y/solution.py)\n"
    },
    "mbpp_139": {
     "pass": true,
@@ -375,7 +375,7 @@
    },
    "mbpp_141": {
     "pass": false,
-    "err": "\n  File \"/home/vault/.hermes/cache/scratch/ie-7j133zzj/test_mbpp_141.py\", line 6, in <module>\n    from solution import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/vault/.hermes/cache/scratch/ie-7j133zzj/solution.py\", line 11\n    max_idx =\n             ^\nSyntaxError: invalid syntax\n"
+    "err": "\n  File \"scratch/ie-7j133zzj/test_mbpp_141.py\", line 6, in <module>\n    from solution import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"scratch/ie-7j133zzj/solution.py\", line 11\n    max_idx =\n             ^\nSyntaxError: invalid syntax\n"
    },
    "mbpp_142": {
     "pass": true,
@@ -391,7 +391,7 @@
    },
    "mbpp_160": {
     "pass": false,
-    "err": "home/vault/.hermes/cache/scratch/ie-q7vb0o3s/test_mbpp_160.py\", line 7, in <module>\n    from solution import find_solution  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_solution' from 'solution' (/home/vault/.hermes/cache/scratch/ie-q7vb0o3s/solution.py)\n"
+    "err": "home/vault/.hermes/cache/scratch/ie-q7vb0o3s/test_mbpp_160.py\", line 7, in <module>\n    from solution import find_solution  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'find_solution' from 'solution' (scratch/ie-q7vb0o3s/solution.py)\n"
    },
    "mbpp_161": {
     "pass": true,
@@ -399,7 +399,7 @@
    },
    "mbpp_162": {
     "pass": false,
-    "err": "  File \"/home/vault/.hermes/cache/scratch/ie-xru1jz0w/test_mbpp_162.py\", line 7, in <module>\n    from solution import sum_series  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'sum_series' from 'solution' (/home/vault/.hermes/cache/scratch/ie-xru1jz0w/solution.py)\n"
+    "err": "  File \"scratch/ie-xru1jz0w/test_mbpp_162.py\", line 7, in <module>\n    from solution import sum_series  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'sum_series' from 'solution' (scratch/ie-xru1jz0w/solution.py)\n"
    },
    "mbpp_163": {
     "pass": false,
@@ -459,11 +459,11 @@
    },
    "mbpp_228": {
     "pass": false,
-    "err": "_228.py\", line 7, in <module>\n    from solution import all_Bits_Set_In_The_Given_Range  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'all_Bits_Set_In_The_Given_Range' from 'solution' (/home/vault/.hermes/cache/scratch/ie-c35ka16s/solution.py)\n"
+    "err": "_228.py\", line 7, in <module>\n    from solution import all_Bits_Set_In_The_Given_Range  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'all_Bits_Set_In_The_Given_Range' from 'solution' (scratch/ie-c35ka16s/solution.py)\n"
    },
    "mbpp_229": {
     "pass": false,
-    "err": "t/.hermes/cache/scratch/ie-ued_alh9/test_mbpp_229.py\", line 7, in <module>\n    from solution import re_arrange_array  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 're_arrange_array' from 'solution' (/home/vault/.hermes/cache/scratch/ie-ued_alh9/solution.py)\n"
+    "err": "t/.hermes/cache/scratch/ie-ued_alh9/test_mbpp_229.py\", line 7, in <module>\n    from solution import re_arrange_array  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 're_arrange_array' from 'solution' (scratch/ie-ued_alh9/solution.py)\n"
    },
    "mbpp_230": {
     "pass": true,
@@ -483,7 +483,7 @@
    },
    "mbpp_235": {
     "pass": false,
-    "err": "/cache/scratch/ie-kxj8bgx1/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (/home/vault/.hermes/cache/scratch/ie-kxj8bgx1/solution.py)\n"
+    "err": "/cache/scratch/ie-kxj8bgx1/test_mbpp_235.py\", line 7, in <module>\n    from solution import even_bit_set_number  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'even_bit_set_number' from 'solution' (scratch/ie-kxj8bgx1/solution.py)\n"
    },
    "mbpp_237": {
     "pass": false,
@@ -495,7 +495,7 @@
    },
    "mbpp_239": {
     "pass": false,
-    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (/home/vault/.hermes/cache/scratch/ie-a72vh6gv/solution.py)\n"
+    "err": "t_mbpp_239.py\", line 7, in <module>\n    from solution import get_total_number_of_sequences  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'get_total_number_of_sequences' from 'solution' (scratch/ie-a72vh6gv/solution.py)\n"
    },
    "mbpp_240": {
     "pass": true,

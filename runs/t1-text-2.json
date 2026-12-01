@@ -51,7 +51,7 @@
    "csv_field": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'csv_field' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-lh1ps6yh/solution.py)",
+    "detail": "ImportError: cannot import name 'csv_field' from 'solution' (scratch/ttb-lh1ps6yh/solution.py)",
     "pass": false,
     "seconds": 6.44
    },
@@ -65,7 +65,7 @@
    "fold_accents": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-_mp66btk/solution.py)",
+    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (scratch/ttb-_mp66btk/solution.py)",
     "pass": false,
     "seconds": 6.38
    },
@@ -86,14 +86,14 @@
    "pluralise": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'pluralise' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-6qjvm0y2/solution.py)",
+    "detail": "ImportError: cannot import name 'pluralise' from 'solution' (scratch/ttb-6qjvm0y2/solution.py)",
     "pass": false,
     "seconds": 7.14
    },
    "title_case": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'title_case' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-fl_25jfc/solution.py)",
+    "detail": "ImportError: cannot import name 'title_case' from 'solution' (scratch/ttb-fl_25jfc/solution.py)",
     "pass": false,
     "seconds": 6.37
    },
@@ -121,10 +121,10 @@
  "started_at": "2026-11-26T22:10:03+00:00",
  "status": "pass",
  "system": {
-  "adapter": "deepseek",
+  "adapter": "eval-api",
   "calls": 31,
-  "model": "deepseek-flash",
-  "name": "deepseek",
+  "model": "eval-api",
+  "name": "eval-api",
   "version": "0.1"
  },
  "test": "T1"

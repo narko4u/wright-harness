@@ -51,7 +51,7 @@
    "csv_field": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'csv_field' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-hgtxyhmn/solution.py)",
+    "detail": "ImportError: cannot import name 'csv_field' from 'solution' (scratch/ttb-hgtxyhmn/solution.py)",
     "pass": false,
     "seconds": 6.72
    },
@@ -65,7 +65,7 @@
    "fold_accents": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-42q5r0xd/solution.py)",
+    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (scratch/ttb-42q5r0xd/solution.py)",
     "pass": false,
     "seconds": 5.99
    },
@@ -93,7 +93,7 @@
    "title_case": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'title_case' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-dxmjz4tm/solution.py)",
+    "detail": "ImportError: cannot import name 'title_case' from 'solution' (scratch/ttb-dxmjz4tm/solution.py)",
     "pass": false,
     "seconds": 6.53
    },
@@ -121,10 +121,10 @@
  "started_at": "2026-11-26T22:11:50+00:00",
  "status": "pass",
  "system": {
-  "adapter": "deepseek",
+  "adapter": "eval-api",
   "calls": 31,
-  "model": "deepseek-flash",
-  "name": "deepseek",
+  "model": "eval-api",
+  "name": "eval-api",
   "version": "0.1"
  },
  "test": "T1"

@@ -3,7 +3,7 @@
  "written_at": "2026-11-29T14:27:41Z",
  "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
  "family": "families/bank-hard",
- "hypothesis": "selective escalation to DeepSeek Flash on stalled tasks beats the 4B alone at under 15 per cent extra tokens",
+ "hypothesis": "selective escalation to a hosted API model on stalled tasks beats the 4B alone at under 15 per cent extra tokens",
  "primary_metric": "paired accuracy and token overhead on 100 hard items",
  "decision_rule": "adopt only if at least 3 points of paired gain at under 15 per cent extra tokens",
  "spend_cap_usd": 2.0,

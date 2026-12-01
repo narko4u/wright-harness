@@ -12,7 +12,7 @@ What the harness adds to the model, and why each part is there:
                hint    an error-grounded fix stored for the SAME failure signature (this worked before)
                prior   a similar solved task shown as an example (this HURT before: 0.617 vs 0.667),
                        so it is off unless --prior is passed
-  budget     hard caps on steps, wall clock and tokens per task, so a bad loop cannot take Charlie down.
+  budget     hard caps on steps, wall clock and tokens per task, so a bad loop cannot take the host down.
 
 Usage:
   python3 tools/local_harness.py --family families/mbpp-devpool --limit 20 --rounds 2 --out work/harness-20.json
@@ -87,7 +87,7 @@ class Store:
 # ---------------------------------------------------------------- execution
 
 def gpu_temp():
-    """Charlie is a laptop. Sustained load spins the fans flat out and heat is the one failure mode
+    """The host is a laptop. Sustained load spins the fans flat out and heat is the one failure mode
     that takes the whole Empire down with it, so every task checks the temperature first."""
     for exe in ('/usr/lib/wsl/lib/nvidia-smi', 'nvidia-smi'):
         try:

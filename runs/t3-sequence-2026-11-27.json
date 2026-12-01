@@ -111,10 +111,10 @@
  "started_at": "2026-11-27T09:48:20+00:00",
  "status": "partial",
  "system": {
-  "adapter": "deepseek",
+  "adapter": "eval-api",
   "calls": 39,
-  "model": "deepseek-flash",
-  "name": "deepseek",
+  "model": "eval-api",
+  "name": "eval-api",
   "version": "0.1"
  },
  "test": "T3"

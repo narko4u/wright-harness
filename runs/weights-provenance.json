@@ -2,7 +2,7 @@
  "kind": "weights-provenance",
  "date": "2026-11-28",
  "adapter": {
-  "path": "/home/vault/work/lora-mbpp",
+  "path": "./work/lora-mbpp",
   "files": {
    "README.md": "sha256:3372703521520d8bf3cc3cf1d53ede53e353de5859fb656f0dbb2c569606c696",
    "adapter_config.json": "sha256:94406e158eb08d61619e364c429eeea9accdff390fbacc14f26b611f1f28f2a3",

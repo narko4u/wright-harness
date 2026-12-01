@@ -65,7 +65,7 @@
    "fold_accents": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-6di2jc1_/solution.py)",
+    "detail": "ImportError: cannot import name 'fold_accents' from 'solution' (scratch/ttb-6di2jc1_/solution.py)",
     "pass": false,
     "seconds": 7.18
    },
@@ -86,14 +86,14 @@
    "pluralise": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'pluralise' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-t98le7p4/solution.py)",
+    "detail": "ImportError: cannot import name 'pluralise' from 'solution' (scratch/ttb-t98le7p4/solution.py)",
     "pass": false,
     "seconds": 7.01
    },
    "title_case": {
     "adapter_error": null,
     "code_sha256": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "detail": "ImportError: cannot import name 'title_case' from 'solution' (/home/vault/.hermes/cache/scratch/ttb-4s8a184d/solution.py)",
+    "detail": "ImportError: cannot import name 'title_case' from 'solution' (scratch/ttb-4s8a184d/solution.py)",
     "pass": false,
     "seconds": 6.71
    },
@@ -121,10 +121,10 @@
  "started_at": "2026-11-26T22:06:11+00:00",
  "status": "fail",
  "system": {
-  "adapter": "deepseek",
+  "adapter": "eval-api",
   "calls": 31,
-  "model": "deepseek-flash",
-  "name": "deepseek",
+  "model": "eval-api",
+  "name": "eval-api",
   "version": "0.1"
  },
  "test": "T1"
