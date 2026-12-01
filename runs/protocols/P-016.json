@@ -1,0 +1,13 @@
+{
+ "id": "P-016",
+ "written_at": "2026-11-29T14:27:41Z",
+ "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
+ "family": "families/bank-hard",
+ "hypothesis": "selective escalation to DeepSeek Flash on stalled tasks beats the 4B alone at under 15 per cent extra tokens",
+ "primary_metric": "paired accuracy and token overhead on 100 hard items",
+ "decision_rule": "adopt only if at least 3 points of paired gain at under 15 per cent extra tokens",
+ "spend_cap_usd": 2.0,
+ "predictions": "3 to 10 points; 7B published analogue reached 42.4 on SWE-bench Verified with training",
+ "known_confounds": "stall detector quality; expert feedback may leak the answer",
+ "protocol_id": "sha256:6ebaa0a5b8a9bb75f60c95c54c70c3f71a18c2594ea878db31273288c48aaa83"
+}

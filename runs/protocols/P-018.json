@@ -1,0 +1,19 @@
+{
+ "id": "P-018",
+ "written_at": "2026-11-30T09:26:05Z",
+ "commit": "41a876b69805521c96ddca247931a1ed98eac29d",
+ "family": "families/bank-hard",
+ "hypothesis": "three repair rounds beat two on hard items, paired, because a third round can still correct a wrong first program",
+ "primary_metric": "paired pass rate on items 60 to 99 of bank-hard, incumbent cached",
+ "decision_rule": "promote only if paired delta is at least 5 points with exact McNemar p at or below 0.05",
+ "spend_cap_usd": 0.0,
+ "slice": {
+  "family": "families/bank-hard",
+  "start": 60,
+  "limit": 40
+ },
+ "predictions": "null or a small loss; P-007 and P-008 showed repairs overwriting correct programs, so a third round is more likely to add variance than capability",
+ "known_confounds": "dev slice, all 110 hard items already used, so any promotion is provisional until a fresh band exists",
+ "kill_criteria": "stop the loop if a cycle exceeds 120 minutes or if the harness fails to produce per-task outcomes",
+ "protocol_id": "sha256:0aa4a7de0a489cbd9ae2f1f0308f56e196976c9d38f1fb549348ad7215ddaf7f"
+}

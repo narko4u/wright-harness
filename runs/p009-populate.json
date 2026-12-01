@@ -1,0 +1,118 @@
+{
+ "kind": "local-harness",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/mbpp-devpool",
+ "n": 20,
+ "passed": 13,
+ "acc": 0.65,
+ "samples": 3,
+ "rounds": 2,
+ "memory": true,
+ "prior": false,
+ "hints_used": 0,
+ "priors_used": 0,
+ "minutes": 20.5,
+ "peak_gib": 2.59,
+ "results": {
+  "mbpp_244": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_245": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": ""
+  },
+  "mbpp_246": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": ""
+  },
+  "mbpp_247": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert lps(\"geeksforgeeks\") == N"
+  },
+  "mbpp_248": {
+   "ok": true,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert harmonic_sum(N) == N"
+  },
+  "mbpp_249": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": "AssertionError|assert intersection_array([N, N, N, N], [N, N, N, N]) == [N, N, N]"
+  },
+  "mbpp_250": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_251": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_252": {
+   "ok": true,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert convert(N+4j) == (N, N)"
+  },
+  "mbpp_253": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert count_integer([N, N, N, N, N]) == N"
+  },
+  "mbpp_255": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert combinations_colors(['r', 'g'], N) == [('r', 'r'), ('r', 'g'), ('g', 'g')"
+  },
+  "mbpp_256": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_257": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_259": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "AssertionError|assert maximize_elements((N, N)) == (N, N)"
+  },
+  "mbpp_260": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": ""
+  },
+  "mbpp_261": {
+   "ok": true,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert division_elements((N, N, N), (N, N, N)) == (N, N, N)"
+  },
+  "mbpp_262": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_264": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert dog_age(N) == N"
+  },
+  "mbpp_265": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert list_split([N, N, N, N, N, N, N, N], N) == [[N, N, N, N], [N, N, N], [N]]"
+  },
+  "mbpp_266": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  }
+ }
+}

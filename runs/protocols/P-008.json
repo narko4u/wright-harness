@@ -1,0 +1,13 @@
+{
+ "id": "P-008",
+ "written_at": "2026-11-29T01:13:21Z",
+ "commit": "9d50124262667d8785d9e4b2270f2f651cebae4b",
+ "family": "families/mbpp-devpool",
+ "hypothesis": "with monotone acceptance, the case store adds at least five points over the identical loop with memory off",
+ "primary_metric": "binary pass on the family's real tests, same 20 tasks, same seeds, same code for both arms",
+ "decision_rule": "memory-on must beat memory-off by at least 5 points on 20 devpool tasks AND must use at least one stored hint; the no-memory arm must not fall below the P-006 bare loop (11/20) by more than one task",
+ "spend_cap_usd": 0.0,
+ "predictions": "both arms near 0.70; memory-on 0.70 to 0.80",
+ "known_confounds": "P-007 failed through the repair-downgrade bug, so P-006 and P-007 are not comparable; this protocol re-runs both arms on identical code to make the comparison valid",
+ "protocol_id": "sha256:fcdac7b06a56a048e76a28acd4df197d76d3ee739a7c71c457b2e91899bff831"
+}

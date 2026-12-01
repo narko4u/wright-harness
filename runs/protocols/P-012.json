@@ -1,0 +1,13 @@
+{
+ "id": "P-012",
+ "written_at": "2026-11-29T13:29:02Z",
+ "commit": "8ad522104afd9942506900dce0004d85e936e07b",
+ "family": "families/bank-middle",
+ "hypothesis": "at 60M parameters the composition of the pretraining mixture changes measured behaviour on our own bank by more than seed noise, which would make data a variable we can study rather than guess at",
+ "primary_metric": "pass at first attempt on a held-out slice of bank items, three seeds per mixture, same architecture, same token budget",
+ "decision_rule": "a mixture effect counts only if the difference exceeds 8 points and the seed spread does not overlap; otherwise the answer is that data composition is not measurable at this scale",
+ "spend_cap_usd": 0.0,
+ "predictions": "a code-heavy mixture beats a web-only mixture on the code items; no difference on the easy band because it saturates",
+ "known_confounds": "60M is far below the scale where mixtures are usually compared, so a null here does not transfer upward; free compute only until a rental is approved",
+ "protocol_id": "sha256:86068179c8f4c96711b573550054e963ac9fb1032463a70eb1db89f9c4b65e4d"
+}

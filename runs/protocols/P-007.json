@@ -1,0 +1,13 @@
+{
+ "id": "P-007",
+ "written_at": "2026-11-29T00:46:02Z",
+ "commit": "fa35fa8ca3344dd6d2e253c1e749970fddc0fe1c",
+ "family": "families/mbpp-devpool",
+ "hypothesis": "the harness lifts the same 4B above the bare loop by giving it an error-grounded case store and a second repair round",
+ "primary_metric": "binary pass on the family's real tests, same 20 tasks, same seeds",
+ "decision_rule": "harness with memory must beat the P-006 bare loop by at least 5 points on the same 20 devpool tasks AND use at least one stored hint; if it does, the confirmation run is mbpp-hold60 at p < 0.05",
+ "spend_cap_usd": 0.0,
+ "predictions": "memory-on 0.80 to 0.90 against memory-off 0.70 to 0.85; hints used on a minority of tasks",
+ "known_confounds": "the store is filled by the run itself, so early tasks cannot benefit; the prior-example route is off because it lost 5 points when measured before",
+ "protocol_id": "sha256:001f440fa69f695f748cb6955126c54d88be96d16f255cf8efd1f2fbb3af7120"
+}

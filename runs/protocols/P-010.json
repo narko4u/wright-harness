@@ -1,0 +1,13 @@
+{
+ "id": "P-010",
+ "written_at": "2026-11-29T11:29:51Z",
+ "commit": "3bdf4b45a9332a1d7af044d5071a269b17189e89",
+ "family": "families (inline: arbitrary computed values)",
+ "hypothesis": "an agent with code execution solves tasks a bare model cannot, by a margin large enough to serve as the Phase 1 agent test",
+ "primary_metric": "exact match on a computed integer, null arm bare model versus agent arm with execution",
+ "decision_rule": "items count only if the null arm scores at or below 0.2; the agent arm must then beat the null arm by at least 0.4 on 20 or more items; stage two replaces single values with multi-step tasks where the second action depends on the first result",
+ "spend_cap_usd": 0.05,
+ "predictions": "null 0.0 to 0.2, agent 0.8 to 0.9",
+ "known_confounds": "memorisation of famous constants, closed by arbitrary parameters; ambiguous specifications, closed by stating formulas explicitly; both were hit and fixed in the pilot",
+ "protocol_id": "sha256:4e7a6636b7023957a0d6f0fdb1d3ec717ccdb4e07355990da09937dac33d4fd8"
+}

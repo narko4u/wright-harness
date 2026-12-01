@@ -1,0 +1,159 @@
+# Nulls on a laptop
+
+**Harness interventions on a 4B code model, a denominator audit and one mechanism that works**
+
+Security Division, Empire Labs Pty Ltd
+
+Technical Report EL-TR-2026-12-01 · 2 December 2026
+
+---
+
+## Abstract
+
+Small language models are now cheap enough to run on a laptop and harness engineering is widely claimed to recover much of the gap to larger models. We test that claim under a fixed budget on a hard algorithmic code bank of 110 items, using a 4B instruction model at reduced precision on a single consumer GPU with 4GB of memory. We report twelve recorded comparisons across eight mechanisms, plus four comparisons run after a bank repair. Exactly one mechanism produced a confirmed effect and it is the same mechanism in every case: draw several attempts and select on whether the code passes its tests. On the easy band with a hosted API model, best-of-three added 8.0 and 10.5 points across two 200-item replications (p 0.0025 and p 0.0001). On the hard band with the 4B on the laptop, selection at eight attempts moved pass@1 from 13 of 110 to 22 of 110, an increase of 8.18 points (exact McNemar p 0.00195). We attribute both to purchased compute rather than to a smarter policy. Every other mechanism was null, including supervised fine-tuning on 566 harvested traces, a 2.25x parameter increase to a 9B model, a memory store, procedure search, failure-class routing tested twice and a stricter test-writing prompt. We also report a denominator defect found during the work: eleven of the 110 hard items were ungradable by construction because their assertions named a function other than the one under test. In the twenty-item development slice, five of those items set a ceiling of 15 of 20, which had silently doubled the apparent effect of every earlier measurement. We publish the detection lint, the repaired bank and the harness and we restate the affected numbers.
+
+## Findings
+
+- **One mechanism works and it is not a policy.** Verification-gated sampling is the only intervention with a confirmed effect and it is confirmed on two different substrates. Its size scales with the number of attempts, not with any change to the model or the prompt.
+- **Weights, fine-tuning, memory, procedures, routing and prompt tightening all nulled.** Twelve comparisons, eight mechanisms, one repeated result.
+- **A tenth of the bank was ungradable.** Eleven of 110 items could not be passed by any program. The defect doubled our own baseline on the development slice before it was found.
+- **110 items cannot resolve small effects.** The paired confidence interval at this size is roughly minus 9 to plus 7 points. A three-point harness effect would be invisible.
+- **Nulls are the deliverable as much as the gain.** Each one closes a route and stops it being retried, by us or by anyone reading.
+
+## 1. The setting
+
+The subject is a 4B instruction model, `Qwen/Qwen3-4B-Instruct-2507`, quantised to 4-bit and run on a laptop GPU with 4GB of memory. Peak memory during a scored run is 2.6GiB. This is the constraint that matters for the claims below: everything reported here on the local model is reproducible on hardware that costs less than a month of API credit and the memory ceiling is part of the result rather than an inconvenience.
+
+The harness wraps that model in a loop. It writes a function, runs the visible tests and repairs on failure. Attempts, samples and rounds are configuration rather than code. The harness is the object of study and the weights are held fixed throughout except where a comparison explicitly changes them.
+
+Not every comparison was run on the laptop. The early easy-band work used a hosted API model and the table records the substrate for each row rather than pooling them. Mixing substrates inside one number would be the kind of error this report exists to criticise.
+
+## 2. The bank
+
+The bank contains 644 items: 529 easy, 110 hard and 5 of intermediate difficulty. The hard band is the measurement surface for every claim about the laptop model, because the easy band saturates and because easy-band improvement has repeatedly failed to transfer.
+
+### 2.1 The defect
+
+Eleven of the 110 hard items were ungradable by construction. Their assertions called a function other than the one the submission was required to define. A correct solution could never pass; the tests failed with `NameError` before any assertion could run. The items were mbpp_6, 18, 56, 70, 164, 580, 592, 630, 735, 751 and 797.
+
+The consequence is arithmetic, not opinion. The twenty-item development slice contained five of the eleven, so its maximum achievable score was 15 of 20. Our baseline measured 3 of 20 and was read as 0.15. After repair the same model at the same settings measured 7 of 20 or 0.35. The defect had hidden more than half of the model's measured capability on that slice.
+
+### 2.2 The repair and the lint
+
+Assertions were rewritten to call the graded entry point and a lint was added: `harness/fix_bank_names.py --check`. The detector collects every call on each assertion line, removes a fixed set of helper names such as `isclose`, `sorted` and `len` and tests whether the entry point appears among the remainder. Presence, not position, because the function under test may appear anywhere on the line. The lint currently returns zero unsolvable items and exits non-zero if that changes.
+
+Two earlier versions of the lint were wrong, reporting six and then one false positive, because they treated the first call or any call as the subject. We report the false starts because the same mistake is available to anyone reimplementing it.
+
+## 3. Protocol
+
+Each intervention is preregistered with its decision rule before the run and each is followed by a decision note that records the result whether or not it was wanted. Comparisons are paired on identical items. Significance is exact McNemar on discordant pairs, which is the correct test for a paired binary outcome at this sample size and needs no approximation.
+
+One variable moves at a time. A harness change and a substrate change are never combined in a single run, because a combined run cannot attribute its effect. Runs record wall clock, peak memory and token counts alongside accuracy.
+
+Every number in this report traces to a committed run artefact listed in Appendix B. The number that does not is labelled as such.
+
+## 4. Results
+
+Twelve recorded comparisons across eight mechanisms. Substrate is the model each arm ran on: `4B` is the laptop model, `API` is the hosted model used for early easy-band work, `0.5B` and `1.5B` are smaller local coder models, `9B` is the larger local model in section 4.2. Band is the evaluation set, n the number of paired items and p the exact McNemar value where one is defined.
+
+| Id | Mechanism | Substrate | Band | n | Base | Treated | Delta | p | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| B-1 | Best-of-three | API | mbpp | 200 | 0.655 | 0.735 | +8.00 | 0.0025 | confirmed |
+| B-2 | Best-of-three, replication | API | mbpp | 200 | 0.655 | 0.760 | +10.50 | 0.0001 | confirmed |
+| B-3 | Best-of-three | API | mbpp | 120 | 0.692 | 0.750 | +5.83 | 0.0923 | null |
+| B-4 | Best-of-three | API | mbpp | 60 | 0.717 | 0.817 | +10.00 | 0.0313 | confirmed, small n |
+| P-013 | Execution-gated sampling | 4B | hard | 110 | 0.1182 | 0.1727 | +5.45 | 0.0312 | screen only |
+| P-017 | SFT on 566 easy traces | 4B | hard | 110 | 0.1182 | 0.1182 | 0.00 | 1.0 | null |
+| W-05 | Smaller weights, combined | 0.5B | mbpp | 100 | not recorded | not recorded | +3.33 | 0.5572 | null |
+| P-003 | Smaller weights | 1.5B | mbpp hold | 60 | not recorded | not recorded | +3.33 | 0.7266 | null |
+| P-004 | Procedure search | API | mbpp test | 60 | not recorded | not recorded | +3.33 | 0.7266 | null |
+| P-004R | Procedure search, rerun | API | mbpp hold | 60 | not recorded | not recorded | -8.33 | 0.0625 | null |
+| P-009 | Memory store against none | 4B | devpool | 20 | 0.850 | 0.850 | 0.00 | not recorded | null |
+| P-006 | Agent loop against one-shot | 4B | devpool | 20 | 0.550 | 0.700 | +15.00 | 0.2500 | pilot, unconfirmed |
+
+### 4.2 After the repair
+
+Four comparisons were run after the bank repair and are reported separately because they sit on the corrected denominator.
+
+| Route | Substrate | Band | n | Control | Treated | Delta | p | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| Failure-class routing | 4B | hard, repaired | 20 | 3 of 20 | 3 of 20 | 0.00 | 1.0 | null |
+| Failure-class routing v2 | 4B | hard, repaired | 20 | 7 of 20 | 6 of 20 | minus 1 item | 0.5 | null |
+| Stricter test-writing prompt | 4B | hard, repaired | 20 | 3 of 20 | 3 of 20 | 0.00 | 1.0 | null |
+| 9B substrate, pass@8 | 9B | hard | 110 | 22 of 110 | 20 of 110 | minus 1.82 | 0.8145 | null |
+
+## 5. The one mechanism and what it is not
+
+Every confirmed effect in this record comes from drawing more attempts and selecting on execution. That is worth stating precisely, because it distinguishes two things that are often conflated: improving the model's distribution and improving the selection over a distribution it already has.
+
+The k=8 result is 13 of 110 at one greedy attempt rising to 22 of 110 with eight attempts filtered by the visible tests, a gain of 8.18 points at exact McNemar p 0.00195. Pass@3 on the same rows is 16 of 110. The arms are nested: the treated arm sees strictly more computation than the control. A fair reading is that eight attempts buy a better chance of at least one pass, which is a compute purchase at a known price, not evidence of a smarter agent.
+
+Two limits follow. The mechanism saturates: gains depend on some attempt succeeding, so items that are never solved at any k cannot be recovered by more computing. And the selection is only as good as the filter. Our filter is test execution, which is a strong signal on this bank and a weak one on tasks without tests.
+
+## 6. What did not work
+
+The nulls are the larger part of the record and the more useful one.
+
+**Weights.** Three substrate comparisons, 0.5B and 1.5B coder models on the easy band and 9B on the hard band, produced deltas of plus 3.33, plus 3.33 and minus 1.82 points, none distinguishable from zero. The 9B comparison is the sharpest: 22 of 110 against 20 of 110 at pass@8 and 0.8145, with a 2.25x parameter increase invisible at this sample size.
+
+**Fine-tuning.** 566 supervised records harvested from 544 solved easy tasks, two epochs, rank 16, produced an adapter that scored identically to the base model: 13 of 110 both arms, p 1.0, two discordant items each way. Easy-band traces did not transfer to the hard band.
+
+**Memory and procedures.** A memory store moved nothing at 0.85 against 0.85. Procedure search added 3.33 points on one split and lost 8.33 on a rerun, which is what noise looks like when it is measured twice.
+
+**Routing.** Failure-class routing split failures into silent-wrong, zero-scoring and near-miss categories and dispatched a different repair strategy to each. Twice it moved nothing: 3 against 3 on the first bank and 7 against 6 after the repair. The mechanism is sound in principle and self-defeating in practice here, because the model writes its own adversarial tests and therefore shares its own blind spots.
+
+**Prompt tightening.** Demanding concrete test arguments and banning placeholders produced no measurable change, which was the correct outcome for a prompt that addressed a defect that did not exist. The placeholders we believed we had found were an artefact of our own signature normaliser.
+
+## 7. Why the nulls were predictable
+
+At 110 paired items the confidence interval on a difference in proportions is wide. For a paired design with discordance of the magnitude we observe, the interval on the delta runs from roughly minus 9 to plus 7 points. A genuine three-point harness effect, which is the order the literature reports for modest interventions, cannot be distinguished from zero at this size.
+
+This does not excuse the nulls, it explains them and it changes what a null means. A null at n=110 rules out a large effect. It does not rule out a small one. Reporting it as a closed route is correct only for effects larger than the interval, which is why the decision notes say "rejected at this sample size" rather than "does not work".
+
+The consequence for anyone repeating this: either accept wide intervals and report them or spend the compute to narrow them. There is no third option that involves believing a three-point difference from a hundred items.
+
+## 8. Relation to current work
+
+Two recent results frame this report.
+
+The first is METR's November 2026 capability update, which finds that models match or exceed skilled humans where the feedback signal is strong and are worse than human experts where feedback is slow or absent or where judgment is required. It also reports that model judges overestimate output quality when the output came from a similarly strong model. Our routing null is a small, controlled instance of exactly that: a model evaluating its own work inherits its own errors.
+
+The second is ShellBench (arXiv 2611.32946), which evaluates 12 models across 5 harnesses on 100 everyday tasks, finds that model choice matters more than harness choice and reports a harness range of 42.9 to 45.2 pass@1. That is a 2.3-point spread across five production harnesses. Our results are consistent with theirs and narrower in scope: on hard, feedback-rich items with a small model, no harness intervention we tried moved the number at all and the only lever that did was more attempts.
+
+Neither result supports the strong claim that the harness contributes as much as the weights. Both are compatible with a weaker and more useful claim: the harness determines whether a model's existing capability is realised and it cannot manufacture capability the distribution does not contain. On a hard bank, realising it means sampling and filtering.
+
+## 9. Threats to validity
+
+- One model family, one bank, one laptop, one language. Nothing here establishes transfer to another domain.
+- The bank is derived from a public corpus and inherits its style, its difficulty curve and its test conventions.
+- The k=8 gain was measured after the bank repair, so the repair and the gain are independent in the arithmetic but adjacent in the record.
+- Hidden tests are our own. A production task with no tests would not permit execution-gated selection at all.
+- The development slice is twenty items. Three of the four post-repair comparisons use it and a one-item difference is reported as a one-item difference rather than as a rate.
+- The early easy-band results ran on a hosted API model, not the laptop model. They are labelled as such and are not pooled with the local results.
+
+## 10. Artefacts
+
+- Bank, hard band: 110 items with tests, plus the lint that verifies gradability.
+- Harness: the loop, the routing switch, the sampling policy and the thermal guard.
+- Runs: the JSON artefact behind every number in this report, named in Appendix B.
+
+The evidence ledger and the journal are not released. They are internal instruments and they contain candid assessments that are not part of the measurement.
+
+## Appendix A. The eleven ungradable items
+
+mbpp_6, mbpp_18, mbpp_56, mbpp_70, mbpp_164, mbpp_580, mbpp_592, mbpp_630, mbpp_735, mbpp_751, mbpp_797.
+
+## Appendix B. Run artefacts
+
+The k=8 selection result in section 5 is not a separate run. It is computed from the eight attempts recorded in `runs/p017-paired.json`, selecting by visible-test execution. The script that recomputes it ships with the harness. Stating this here so that the headline number is not mistaken for an independently executed arm.
+
+`runs/ab-bon3-200-1.json`, `runs/ab-bon3-200-2.json`, `runs/ab-bon3-1.json`, `runs/ab-bon3-sub60-1.json`, `runs/p013.json`, `runs/p017-paired.json`, `runs/weights-combined.json`, `runs/p003-hold60.json`, `runs/gepa-test60.json`, `runs/p004r-hold60-rerun.json`, `runs/p009-mem.json`, `runs/local-agent-devpool20.json`, `runs/m1-ctl-20.json`, `runs/m1-route-20.json`, `runs/baseline-fixed-20.json`, `runs/baseline-fixed-ctl-20.json`, `runs/p011-9b-report.json`.
+
+One ledger row is deliberately absent from the table: T5, a single-seed gate demonstration on eight held-out tasks whose own report records that a difference of one task is not evidence either way. It is a test of the acceptance gate, not a route and counting it as a result would have inflated the route count by one.
+
+## References
+
+1. METR. Measuring frontier model capabilities: Q4 2026 update. 20 November 2026.
+2. V. Koc et al. ShellBench: what matters more for AI agents, models or harness for everyday tasks. arXiv:2611.32946, November 2026.
+3. Cryptography Incident Review Group. Initial assessment of Anthropic's findings on lattice cryptography. Statement 1, 30 November 2026.
+4. J. Austin et al. Program synthesis with large language models. arXiv:2108.07732, 2021.

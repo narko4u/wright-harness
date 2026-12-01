@@ -1,0 +1,154 @@
+{
+ "rows": [
+  {
+   "items": 60,
+   "delta": 0.05,
+   "discordance": 0.1,
+   "power": 0.093
+  },
+  {
+   "items": 60,
+   "delta": 0.05,
+   "discordance": 0.15,
+   "power": 0.085
+  },
+  {
+   "items": 60,
+   "delta": 0.05,
+   "discordance": 0.2,
+   "power": 0.079
+  },
+  {
+   "items": 60,
+   "delta": 0.1,
+   "discordance": 0.1,
+   "power": 0.565
+  },
+  {
+   "items": 60,
+   "delta": 0.1,
+   "discordance": 0.15,
+   "power": 0.407
+  },
+  {
+   "items": 60,
+   "delta": 0.1,
+   "discordance": 0.2,
+   "power": 0.302
+  },
+  {
+   "items": 100,
+   "delta": 0.05,
+   "discordance": 0.1,
+   "power": 0.241
+  },
+  {
+   "items": 100,
+   "delta": 0.05,
+   "discordance": 0.15,
+   "power": 0.171
+  },
+  {
+   "items": 100,
+   "delta": 0.05,
+   "discordance": 0.2,
+   "power": 0.128
+  },
+  {
+   "items": 100,
+   "delta": 0.1,
+   "discordance": 0.1,
+   "power": 0.94
+  },
+  {
+   "items": 100,
+   "delta": 0.1,
+   "discordance": 0.15,
+   "power": 0.688
+  },
+  {
+   "items": 100,
+   "delta": 0.1,
+   "discordance": 0.2,
+   "power": 0.542
+  },
+  {
+   "items": 200,
+   "delta": 0.05,
+   "discordance": 0.1,
+   "power": 0.531
+  },
+  {
+   "items": 200,
+   "delta": 0.05,
+   "discordance": 0.15,
+   "power": 0.372
+  },
+  {
+   "items": 200,
+   "delta": 0.05,
+   "discordance": 0.2,
+   "power": 0.322
+  },
+  {
+   "items": 200,
+   "delta": 0.1,
+   "discordance": 0.1,
+   "power": 1.0
+  },
+  {
+   "items": 200,
+   "delta": 0.1,
+   "discordance": 0.15,
+   "power": 0.958
+  },
+  {
+   "items": 200,
+   "delta": 0.1,
+   "discordance": 0.2,
+   "power": 0.881
+  },
+  {
+   "items": 400,
+   "delta": 0.05,
+   "discordance": 0.1,
+   "power": 0.868
+  },
+  {
+   "items": 400,
+   "delta": 0.05,
+   "discordance": 0.15,
+   "power": 0.69
+  },
+  {
+   "items": 400,
+   "delta": 0.05,
+   "discordance": 0.2,
+   "power": 0.551
+  },
+  {
+   "items": 400,
+   "delta": 0.1,
+   "discordance": 0.1,
+   "power": 1.0
+  },
+  {
+   "items": 400,
+   "delta": 0.1,
+   "discordance": 0.15,
+   "power": 1.0
+  },
+  {
+   "items": 400,
+   "delta": 0.1,
+   "discordance": 0.2,
+   "power": 0.997
+  }
+ ],
+ "null_rates": [
+  0.019166666666666665,
+  0.03333333333333333,
+  0.02666666666666667,
+  0.0425
+ ]
+}

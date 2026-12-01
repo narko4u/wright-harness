@@ -1,0 +1,104 @@
+{
+ "kind": "weigh-off",
+ "model": "Qwen/Qwen3.5-4B",
+ "family": "families/bank-hard",
+ "items": 30,
+ "samples": 3,
+ "pass_at_1": 0.133,
+ "pass_at_k": 0.2,
+ "load_minutes": 7.9,
+ "minutes": 42.2,
+ "peak_gib": 3.03,
+ "results": {
+  "mbpp_6": {
+   "solved_at": null
+  },
+  "mbpp_18": {
+   "solved_at": null
+  },
+  "mbpp_56": {
+   "solved_at": null
+  },
+  "mbpp_70": {
+   "solved_at": null
+  },
+  "mbpp_83": {
+   "solved_at": null
+  },
+  "mbpp_87": {
+   "solved_at": null
+  },
+  "mbpp_90": {
+   "solved_at": 0
+  },
+  "mbpp_91": {
+   "solved_at": null
+  },
+  "mbpp_102": {
+   "solved_at": null
+  },
+  "mbpp_106": {
+   "solved_at": 2
+  },
+  "mbpp_117": {
+   "solved_at": null
+  },
+  "mbpp_123": {
+   "solved_at": 0
+  },
+  "mbpp_124": {
+   "solved_at": null
+  },
+  "mbpp_160": {
+   "solved_at": null
+  },
+  "mbpp_163": {
+   "solved_at": 2
+  },
+  "mbpp_164": {
+   "solved_at": null
+  },
+  "mbpp_229": {
+   "solved_at": null
+  },
+  "mbpp_235": {
+   "solved_at": null
+  },
+  "mbpp_237": {
+   "solved_at": null
+  },
+  "mbpp_239": {
+   "solved_at": null
+  },
+  "mbpp_248": {
+   "solved_at": null
+  },
+  "mbpp_259": {
+   "solved_at": null
+  },
+  "mbpp_260": {
+   "solved_at": null
+  },
+  "mbpp_264": {
+   "solved_at": null
+  },
+  "mbpp_265": {
+   "solved_at": 0
+  },
+  "mbpp_286": {
+   "solved_at": null
+  },
+  "mbpp_290": {
+   "solved_at": null
+  },
+  "mbpp_295": {
+   "solved_at": null
+  },
+  "mbpp_299": {
+   "solved_at": null
+  },
+  "mbpp_301": {
+   "solved_at": 0
+  }
+ }
+}

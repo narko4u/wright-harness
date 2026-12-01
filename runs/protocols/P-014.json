@@ -1,0 +1,13 @@
+{
+ "id": "P-014",
+ "written_at": "2026-11-29T14:27:40Z",
+ "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
+ "family": "families/bank-hard",
+ "hypothesis": "teacher-authored tiered memory beats three matched-token controls on unseen tasks",
+ "primary_metric": "paired accuracy on 60 unseen tasks, four arms at matched token budget",
+ "decision_rule": "adopt only if at least 3 points over the best control, paired, with no loss on the easy band",
+ "spend_cap_usd": 2.0,
+ "predictions": "3 to 27 points, wide interval; naive retrieval is the control to beat",
+ "known_confounds": "teacher leakage, single-lab source, token budget ablation missing in the literature",
+ "protocol_id": "sha256:bc1bd3901488543005c9f0e1615cc0d927d0284b645bf6970cffd0b1d44b9755"
+}

@@ -1,0 +1,144 @@
+{
+ "kind": "local-harness",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/bank-hard",
+ "n": 20,
+ "passed": 3,
+ "acc": 0.15,
+ "samples": 3,
+ "rounds": 2,
+ "memory": false,
+ "prior": false,
+ "hints_used": 0,
+ "priors_used": 0,
+ "tests_rejected": 0,
+ "routes": {
+  "silent": 0,
+  "fresh": 0,
+  "repair": 23
+ },
+ "minutes": 23.0,
+ "peak_gib": 2.61,
+ "results": {
+  "mbpp_6": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert is_Power_Of_Two(N, N) == False",
+   "route": "repair"
+  },
+  "mbpp_18": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert str_to_list(\"hello\", \"el\") == \"hlo\"",
+   "route": "repair"
+  },
+  "mbpp_56": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert rev(N) == True",
+   "route": "repair"
+  },
+  "mbpp_70": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_83": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert get_Char(\"abc\") == \"c\"",
+   "route": "repair"
+  },
+  "mbpp_87": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_90": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_91": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_102": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert snake_to_camel(\"HTTP_requests\") == \"httpRequests\"",
+   "route": "repair"
+  },
+  "mbpp_106": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_117": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert list_to_float([[\"a\", \"b\"], [N, N]]) == [[N, N], [N, N]]",
+   "route": "repair"
+  },
+  "mbpp_123": {
+   "ok": true,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert amicable_numbers_sum(N) == N",
+   "route": "repair"
+  },
+  "mbpp_124": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "NameError|assert angle_complex(N + 4j) == N",
+   "route": "repair"
+  },
+  "mbpp_160": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "AssertionError|assert find_solution(N, N, N) == (N, N)",
+   "route": "repair"
+  },
+  "mbpp_163": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert area_polygon(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_164": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "AssertionError|assert div_sum(N, N) == False",
+   "route": "repair"
+  },
+  "mbpp_229": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_235": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert even_bit_set_number(N) == N",
+   "route": "repair"
+  },
+  "mbpp_237": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_239": {
+   "ok": true,
+   "self_tests": "0/1",
+   "sig": "AssertionError|assert get_total_number_of_sequences(N, N) == N",
+   "route": "repair"
+  }
+ }
+}

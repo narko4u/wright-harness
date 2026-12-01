@@ -1,0 +1,13 @@
+{
+ "id": "P-020",
+ "written_at": "2026-11-30T13:11:21Z",
+ "commit": "330b46cc1157dadcd1b65171d5e3aaec0d6adcca",
+ "family": "families/bank-hard",
+ "hypothesis": "A proposer-and-database search loop over harness variants finds, at a fixed step budget, a variant that beats the incumbent harness on paired hard-band pass rate, because the loop converts measurement into selection rather than relying on a human edit.",
+ "primary_metric": "paired pass rate on items 40 to 109 of bank-hard (70 items), candidate variant against the incumbent harness, same items; search is confined to items 0 to 19 and those items are never part of the validation slice",
+ "decision_rule": "promote only if the paired delta on the 70-item validation slice is at least 10 points with exact McNemar p at or below 0.05, and the candidate loses no more than 2 points on any single item family; a 5-point bar is not used because 70 items cannot detect it (about 25 per cent power); record a null and stop the loop at 12 cycles or 2 dollars of proposal spend, whichever comes first",
+ "spend_cap_usd": 2.0,
+ "predictions": "two or three variants clear the search slice by 10 points or more, and the validation delta is smaller, likely 0 to 5 points, because a 20-item search slice turns on two items and the proposer reads the failure signatures",
+ "known_confounds": "all 110 hard items appear in earlier runs, so any promotion is provisional until a fresh band exists; the proposer sees failure signatures that name the failing assertion, so it can overfit the search slice; the step budget is matched across variants but the wall clock is not, because each variant costs a local 4B pass",
+ "protocol_id": "sha256:9f217a28f9205214c43e3ead73f6ecacf1ef4e0829e4a6e5bae75db819b836a2"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "P-015",
+ "written_at": "2026-11-29T14:27:41Z",
+ "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
+ "family": "families/bank-hard",
+ "hypothesis": "distillation from DeepSeek Flash into Qwen3-4B via QLoRA raises paired bank score without shrinking pass@8",
+ "primary_metric": "paired pass@1 and pass@8 on the same 644 items",
+ "decision_rule": "adopt only if the paired gain is at least 3 points and pass@8 does not fall",
+ "spend_cap_usd": 20.0,
+ "predictions": "2 to 8 points; a dev gain with flat pass@8 counts as sharpening, not capability",
+ "known_confounds": "licence of training on API outputs unverified; bank may be specification-limited rather than capability-limited",
+ "protocol_id": "sha256:a785ac3fce466c43cc8ddb91031ca430b6c3ef656c6a86f884c86f51732eef0d"
+}

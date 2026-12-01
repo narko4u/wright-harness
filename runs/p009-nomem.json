@@ -1,0 +1,118 @@
+{
+ "kind": "local-harness",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/mbpp-devpool",
+ "n": 20,
+ "passed": 17,
+ "acc": 0.85,
+ "samples": 3,
+ "rounds": 2,
+ "memory": false,
+ "prior": false,
+ "hints_used": 0,
+ "priors_used": 0,
+ "minutes": 17.8,
+ "peak_gib": 2.58,
+ "results": {
+  "mbpp_267": {
+   "ok": true,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert square_Sum(N) == N"
+  },
+  "mbpp_268": {
+   "ok": true,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert find_star_num(N) == N"
+  },
+  "mbpp_269": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_270": {
+   "ok": true,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert sum_even_and_even_index([N, N, N, N, N, N]) == N"
+  },
+  "mbpp_271": {
+   "ok": true,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert even_Power_Sum(N) == N + N + N"
+  },
+  "mbpp_272": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "TypeError|assert rear_extract([(N, N, N), (N, N), (N)]) == [N, N, N]"
+  },
+  "mbpp_273": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_274": {
+   "ok": true,
+   "self_tests": "0/1",
+   "sig": "AssertionError|assert even_binomial_Coeff_Sum(N) == N"
+  },
+  "mbpp_276": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert volume_cylinder(N, N) == N"
+  },
+  "mbpp_277": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_278": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "AssertionError|assert count_first_elements((N, N, N, N)) == N"
+  },
+  "mbpp_279": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": ""
+  },
+  "mbpp_280": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_281": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_282": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "ValueError|assert sub_list([N, N], [N]) == [(-N,)] # This should be invalid, so skip"
+  },
+  "mbpp_283": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert validate(N) == True"
+  },
+  "mbpp_284": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  },
+  "mbpp_285": {
+   "ok": true,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert text_match_two_three(\"ab\") == True"
+  },
+  "mbpp_286": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": ""
+  },
+  "mbpp_287": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": ""
+  }
+ }
+}

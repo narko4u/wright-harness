@@ -1,0 +1,97 @@
+{
+ "kind": "horizon-pilot",
+ "items": 12,
+ "null_correct": 7,
+ "agent_correct": 11,
+ "null_acc": 0.583,
+ "agent_acc": 0.917,
+ "delta": 0.333,
+ "spend_usd": 0.0088,
+ "minutes": 1.8,
+ "results": {
+  "prime_500": {
+   "truth": 3571,
+   "null_answer": 3571,
+   "agent_answer": 3571,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "digits_2_100": {
+   "truth": 115,
+   "null_answer": 115,
+   "agent_answer": 115,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "zeros_1000f": {
+   "truth": 249,
+   "null_answer": 249,
+   "agent_answer": 249,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "prime_7919": {
+   "truth": 80917,
+   "null_answer": null,
+   "agent_answer": 80917,
+   "null_ok": false,
+   "agent_ok": true
+  },
+  "count_primes_10000": {
+   "truth": 1229,
+   "null_answer": 1229,
+   "agent_answer": 1229,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "sum_primes_2000": {
+   "truth": 277050,
+   "null_answer": null,
+   "agent_answer": 277050,
+   "null_ok": false,
+   "agent_ok": true
+  },
+  "pow_mod": {
+   "truth": 499445072,
+   "null_answer": null,
+   "agent_answer": 499445072,
+   "null_ok": false,
+   "agent_ok": true
+  },
+  "divisors_720720": {
+   "truth": 240,
+   "null_answer": 240,
+   "agent_answer": 240,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "fib_100_mod": {
+   "truth": 687995182,
+   "null_answer": 687995182,
+   "agent_answer": 687995182,
+   "null_ok": true,
+   "agent_ok": true
+  },
+  "digits_99f": {
+   "truth": 648,
+   "null_answer": null,
+   "agent_answer": 648,
+   "null_ok": false,
+   "agent_ok": true
+  },
+  "pythagorean_1000": {
+   "truth": 325,
+   "null_answer": null,
+   "agent_answer": null,
+   "null_ok": false,
+   "agent_ok": false
+  },
+  "catalan_20": {
+   "truth": 1767263190,
+   "null_answer": 1767263190,
+   "agent_answer": 1767263190,
+   "null_ok": true,
+   "agent_ok": true
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "kind": "local-agent",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/mbpp-devpool",
+ "n": 20,
+ "one_shot": 11,
+ "agentic": 14,
+ "one_shot_acc": 0.55,
+ "agentic_acc": 0.7,
+ "delta": 0.15,
+ "minutes": 23.3,
+ "peak_gib": 2.59,
+ "protocol_id": "P-006",
+ "results": {
+  "mbpp_244": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_245": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 0.0
+  },
+  "mbpp_246": {
+   "one_shot": false,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 0.83
+  },
+  "mbpp_247": {
+   "one_shot": false,
+   "agentic": true,
+   "repaired": true,
+   "self_test_score": 0.0
+  },
+  "mbpp_248": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 0.83
+  },
+  "mbpp_249": {
+   "one_shot": false,
+   "agentic": true,
+   "repaired": true,
+   "self_test_score": 0.67
+  },
+  "mbpp_250": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_251": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_252": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 0.0
+  },
+  "mbpp_253": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 0.83
+  },
+  "mbpp_255": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 0.67
+  },
+  "mbpp_256": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_257": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_259": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 0.0
+  },
+  "mbpp_260": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 0.17
+  },
+  "mbpp_261": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 0.83
+  },
+  "mbpp_262": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  },
+  "mbpp_264": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 0.17
+  },
+  "mbpp_265": {
+   "one_shot": false,
+   "agentic": false,
+   "repaired": true,
+   "self_test_score": 1.0
+  },
+  "mbpp_266": {
+   "one_shot": true,
+   "agentic": true,
+   "repaired": false,
+   "self_test_score": 1.0
+  }
+ }
+}

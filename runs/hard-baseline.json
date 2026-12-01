@@ -1,0 +1,413 @@
+{
+ "kind": "hard-baseline",
+ "family": "families/bank-hard",
+ "items": 100,
+ "samples": 3,
+ "pass_at_1": 0.15,
+ "pass_at_k": 0.21,
+ "mean_attempts_when_solved": 1.33,
+ "spend_usd": 0.2015,
+ "minutes": 38.5,
+ "results": {
+  "mbpp_6": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_18": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_56": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_70": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_83": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_87": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_90": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_91": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_102": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_106": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_117": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_123": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_124": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_160": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_163": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_164": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_229": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_235": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_237": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_239": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_248": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_259": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_260": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_264": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_265": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_286": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_290": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_295": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_299": {
+   "solved_at": 1,
+   "samples_used": 3
+  },
+  "mbpp_301": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_305": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_307": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_310": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_391": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_393": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_396": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_398": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_400": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_407": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_410": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_411": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_417": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_419": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_421": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_424": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_430": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_431": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_432": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_433": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_437": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_440": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_442": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_443": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_444": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_445": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_446": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_448": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_452": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_461": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_462": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_464": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_468": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_473": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_475": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_556": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_559": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_564": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_572": {
+   "solved_at": 2,
+   "samples_used": 3
+  },
+  "mbpp_574": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_580": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_581": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_584": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_590": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_592": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_594": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_595": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_603": {
+   "solved_at": 1,
+   "samples_used": 3
+  },
+  "mbpp_614": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_615": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_617": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_620": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_622": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_626": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_627": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_630": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_638": {
+   "solved_at": 1,
+   "samples_used": 3
+  },
+  "mbpp_640": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_722": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_735": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_742": {
+   "solved_at": 1,
+   "samples_used": 3
+  },
+  "mbpp_749": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_750": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_751": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_755": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_763": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_765": {
+   "solved_at": 0,
+   "samples_used": 3
+  },
+  "mbpp_769": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_776": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_777": {
+   "solved_at": null,
+   "samples_used": 3
+  },
+  "mbpp_780": {
+   "solved_at": 1,
+   "samples_used": 3
+  }
+ }
+}

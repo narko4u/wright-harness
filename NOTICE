@@ -1,0 +1,9 @@
+Wright artefacts
+Copyright 2026 Empire Labs Pty Ltd
+
+The prompt set in bank/ derives from MBPP (Mostly Basic Python Problems), Austin et al.,
+arXiv:2108.07732, released by Google Research under the Apache License 2.0. Test files in this
+repository have been rewritten, extended or repaired by Empire Labs Pty Ltd. Eleven items were
+corrected after an ungradability defect described in the report.
+
+The harness in harness/ is original work by Empire Labs Pty Ltd.

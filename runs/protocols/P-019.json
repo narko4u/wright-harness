@@ -1,0 +1,15 @@
+{
+ "id": "P-019",
+ "written_at": "2026-11-30T10:27:29Z",
+ "commit": "693d2cd066008f58f356ab197b3f58de72ffa42e",
+ "family": "families/bank-hard",
+ "hypothesis": "a single post-hoc confession pass predicts the failure of Wright's own attempt well enough to route extra compute better than a fixed allocation",
+ "primary_metric": "AUROC of the confession risk score against actual pass or fail, Brier score, and matched-compute accuracy",
+ "decision_rule": "adopt as a router only if AUROC is at least 0.70 with the lower bound above 0.60 and the matched-compute gain is at least 3 points; close the lane below AUROC 0.60",
+ "spend_cap_usd": 0.0,
+ "procedure": "one greedy attempt per item, one confession pass scored before the tests run, tests decide correctness",
+ "predictions": "AUROC 0.60 to 0.72, small matched-compute gain, and the faithfulness check failing on most named reasons",
+ "known_confounds": "self-report can be unfaithful (Turpin 2305.04388), introspection successes can be shallow (2611.15267), and 4B calibration is the weak end of the scale curve (Kadavath 2207.05221)",
+ "kill_criteria": "stop if AUROC is at or below 0.60, or if the confession cannot be parsed on more than 10 per cent of items",
+ "protocol_id": "sha256:a17011e91ade282dd2d1e09c7fcdfed7984ef80807358c5dcfdfbe6d14f2e05d"
+}

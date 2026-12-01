@@ -1,0 +1,22 @@
+{
+ "incumbent": {
+  "name": "k8-gated",
+  "samples": 8,
+  "rounds": 1,
+  "memory": false
+ },
+ "history": [
+  {
+   "at": "2026-12-01T01:24:11Z",
+   "change": "incumbent set to k8-gated",
+   "previous": {
+    "name": "incumbent",
+    "samples": 3,
+    "rounds": 2,
+    "memory": false
+   },
+   "basis": "runs/p017-paired.json base arm, 13/110 to 22/110, McNemar p 0.00195",
+   "note": "post-hoc read of an already-collected arm; nested arms, so this is a compute-policy change not a weights claim"
+  }
+ ]
+}

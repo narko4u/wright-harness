@@ -1,0 +1,13 @@
+{
+ "id": "P-009",
+ "written_at": "2026-11-29T01:55:58Z",
+ "commit": "9343023f5f605ec3934bcb2556e1307c3a300700",
+ "family": "families/mbpp-devpool",
+ "hypothesis": "a case store populated on one block of tasks transfers its error-grounded fixes to a disjoint block",
+ "primary_metric": "binary pass on the family's real tests, tasks 20 to 40, identical seeds",
+ "decision_rule": "memory arm must beat the no-memory arm on tasks 20-40 by at least 5 points AND fire at least two hints; if not, memory as built is unproven and is parked",
+ "spend_cap_usd": 0.0,
+ "predictions": "hints fire on 2 to 5 tasks; memory arm 0.65 to 0.80",
+ "known_confounds": "P-008 is void because the failure signature collapsed to a constant, so memory never fired; this run fixes the signature and stores the signature a success repaired",
+ "protocol_id": "sha256:46b2ac9891b6d988cde4c66b64545b27bce1d8879d8ea47f0803a133204d7f9f"
+}

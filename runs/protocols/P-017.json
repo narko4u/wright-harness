@@ -1,0 +1,15 @@
+{
+ "id": "P-017",
+ "written_at": "2026-11-30T08:38:46Z",
+ "commit": "4643be174a476b4e07df620ba810c45364b20f2e",
+ "family": "families/bank-easy",
+ "hypothesis": "QLoRA on self-generated verified easy-band traces changes hard-band capability in a measurable direction, and the sign of that change is a forgetting test rather than a gain",
+ "primary_metric": "paired pass@1 and pass@8 on bank-hard, adapter against unadapted, same items",
+ "decision_rule": "call it a gain only if paired pass@1 rises at least 5 points with pass@8 falling no more than 3 points; call it forgetting if pass@8 falls more than 3 points; otherwise null",
+ "spend_cap_usd": 0.0,
+ "corpus_rule": "traces harvested from the incumbent on families/bank-easy, two samples per task, kept only if the task's own tests pass, deduplicated, split by task",
+ "predictions": "pass@1 flat, pass@8 flat, with a real risk of 3 to 8 points of forgetting on the hard band",
+ "known_confounds": "easy-band traces are tasks the incumbent already solves, so the corpus teaches style rather than capability; one epoch, one seed; a 24-hour QLoRA on a free T4 is not a tuned recipe",
+ "kill_criteria": "stop and record a null if the adapter fails to load, if the eval split leaks a training task, or if the hard-band pass@8 falls by more than 3 points",
+ "protocol_id": "sha256:1afa038dbc2b5ad37c926d35b31cf7599d5222f08185a3f6dc498bedb27a1172"
+}

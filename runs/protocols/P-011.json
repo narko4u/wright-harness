@@ -1,0 +1,13 @@
+{
+ "id": "P-011",
+ "written_at": "2026-11-29T12:29:41Z",
+ "commit": "646fc146e6e7a98e7080116a89e7583fec2bf42c",
+ "family": "families/bank-hard",
+ "hypothesis": "a newer or differently trained 4B-class weight set beats the current Qwen3-4B-Instruct-2507 on hard items at equal or better first-attempt accuracy, and therefore deserves to be Wright's substrate",
+ "primary_metric": "pass at first attempt and pass within three attempts on the same 30 hard items, same prompt and decode",
+ "decision_rule": "a challenger replaces the incumbent only if pass@3 is at least 5 points higher AND pass@1 is not lower, confirmed on the remaining 59 hard items at p < 0.05; licence must permit redistribution of a derivative",
+ "spend_cap_usd": 0.0,
+ "predictions": "Qwen3.5-4B ahead of the incumbent by 5 to 15 points at pass@3; Phi-4-mini behind on code",
+ "known_confounds": "one 30-item screen is underpowered, which is why confirmation is required on the remaining items before any switch; local 4-bit quantisation may favour or penalise a model differently than its published benchmarks",
+ "protocol_id": "sha256:66374c8efac9d549a7ce022778c6cef51933b0f971446152e3b05b9119f24e3c"
+}

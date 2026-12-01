@@ -1,0 +1,566 @@
+{
+ "protocol": "P-013",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/bank-hard",
+ "tasks": 110,
+ "samples": 3,
+ "arm_a": 0.1182,
+ "arm_b": 0.1727,
+ "delta_points": 5.45,
+ "discordant_a_only": 0,
+ "discordant_b_only": 6,
+ "mcnemar_p": 0.0312,
+ "minutes": 91.8,
+ "rows": {
+  "mbpp_6": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_18": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_56": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_70": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_83": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_87": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_90": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_91": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_102": {
+   "solved_at": 1,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "mbpp_106": {
+   "solved_at": 1,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "mbpp_117": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_123": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_124": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_160": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_163": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_164": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_229": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_235": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_237": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_239": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_248": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_259": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_260": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_264": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_265": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_286": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_290": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_295": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_299": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_301": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_305": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_307": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_310": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_391": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_393": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_396": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_398": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_400": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_407": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_410": {
+   "solved_at": 2,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "mbpp_411": {
+   "solved_at": 1,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "mbpp_417": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_419": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_421": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_424": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_430": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_431": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_432": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_433": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_437": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_440": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_442": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_443": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_444": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_445": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_446": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_448": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_452": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_461": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_462": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_464": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_468": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_473": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_475": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_556": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_559": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_564": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_572": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_574": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_580": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_581": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_584": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_590": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_592": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_594": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_595": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_603": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_614": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_615": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_617": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_620": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_622": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_626": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_627": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_630": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_638": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_640": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_722": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_735": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_742": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_749": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_750": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_751": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_755": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "mbpp_763": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_765": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_769": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_776": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_777": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_780": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_783": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_797": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "mbpp_802": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "fold_accents": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "syn_mbpp_16_constraints_5256e1": {
+   "solved_at": 2,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "syn_mbpp_20_constraints_f97d0c": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "syn_mbpp_86_constraints_3a0ab3": {
+   "solved_at": null,
+   "arm_a": false,
+   "arm_b": false
+  },
+  "syn_mbpp_124_subcase_c173c4": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  },
+  "syn_mbpp_264_subcase_b63ac5": {
+   "solved_at": 2,
+   "arm_a": false,
+   "arm_b": true
+  },
+  "syn_mbpp_407_subcase_c44f8c": {
+   "solved_at": 0,
+   "arm_a": true,
+   "arm_b": true
+  }
+ }
+}

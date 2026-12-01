@@ -1,0 +1,13 @@
+{
+ "id": "P-006",
+ "written_at": "2026-11-29T00:24:28Z",
+ "commit": "035641baade3632d5685239412d6f92e8b0004b9",
+ "family": "families/mbpp-devpool",
+ "hypothesis": "a local 4B agent that samples three attempts, writes its own tests and repairs against them will beat its own one-shot pass rate by at least ten points on twenty devpool tasks, without ever seeing the grader tests",
+ "primary_metric": "binary pass on the family's real tests",
+ "decision_rule": "pilot: agentic >= one_shot + 0.10 on 20 devpool tasks; if that clears, confirm on mbpp-hold60 (60 tasks) requiring exact McNemar p < 0.05 and test60 no worse than base by more than 0.02",
+ "spend_cap_usd": 0.0,
+ "predictions": "agentic 0.80 to 0.90 against one-shot 0.70 to 0.75",
+ "known_confounds": "self-written tests may be weak or wrong, so selection can pick a wrong program; the fallback to the graded baseline is removed so the agentic arm stands alone",
+ "protocol_id": "sha256:b4061f60b8bba8ac0c3052eeea925c4a04bb6ec5a539c663d5edf02f7f3cd620"
+}

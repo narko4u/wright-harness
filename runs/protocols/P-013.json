@@ -1,0 +1,13 @@
+{
+ "id": "P-013",
+ "written_at": "2026-11-29T14:27:40Z",
+ "commit": "1adf799f68bf2131a5360fb114e43a6f5dd85997",
+ "family": "families/bank-hard",
+ "hypothesis": "execution-gated sampling with difficulty routing beats a single attempt on the paired hard band",
+ "primary_metric": "paired per-item outcome, McNemar on discordant pairs",
+ "decision_rule": "ship the selector only if the paired gain is at least 5 points and the lower confidence bound is above zero",
+ "spend_cap_usd": 0.0,
+ "predictions": "8 to 20 points if hard-band pass@1 is at least 0.10 and the tests are selective",
+ "known_confounds": "routing confounds difficulty with prompt length; timeouts counted as failures",
+ "protocol_id": "sha256:e8d83bb4e756476dc2d5de5ce50de8e47f735a8ea0d836edd80ad750c82117e0"
+}
