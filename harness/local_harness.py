@@ -21,6 +21,7 @@ Usage:
 import argparse
 import os
 import urllib.request
+import hashlib
 import json
 import re
 import subprocess
@@ -258,6 +259,8 @@ def main():
     ap.add_argument('--limit', type=int, default=20)
     ap.add_argument('--start', type=int, default=0)
     ap.add_argument('--samples', type=int, default=3)
+    ap.add_argument('--log-attempts', default='',
+                    help='optional JSONL path; one row per attempt with its visible score')
     ap.add_argument('--rounds', type=int, default=2)
     ap.add_argument('--store', default=str(STORE_DEFAULT))
     ap.add_argument('--no-memory', action='store_true')
@@ -271,6 +274,11 @@ def main():
                     help='4bit needs bitsandbytes, fp16 is the fallback when it is unavailable')
     ap.add_argument('--model', default='Qwen/Qwen3-4B-Instruct-2507')
     a = ap.parse_args()
+    att_log = open(a.log_attempts, 'w') if a.log_attempts else None
+    def _att(rec):
+        if att_log:
+            att_log.write(json.dumps(rec) + '\n')
+            att_log.flush()
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.model)
@@ -334,8 +342,11 @@ def main():
         for k in range(a.samples):
             cands.append(extract(gen(model, tok, chat(SYS, user), temperature=0.85, seed=1000 + k)))
         scored = []
-        for c in cands:
+        for k, c in enumerate(cands):
             p, tot, first, _ = run_with(c, tests_src)
+            _att({'id': t['id'], 'phase': 'sample', 'k': k, 'visible_passed': p,
+                  'visible_total': tot, 'code_len': len(c),
+                  'code_sha': hashlib.sha256(c.encode()).hexdigest()[:16]})
             scored.append((p / tot if tot else 0.0, -len(c), c))
         scored.sort(reverse=True)
         best_score, best_code = (scored[0][0], scored[0][2]) if scored else (0.0, '')
@@ -396,6 +407,9 @@ def main():
             parts.append('Return only corrected code in one fenced block.')
             candidate = extract(gen(model, tok, chat(SYS, '\n\n'.join(parts)), max_new=240, temperature=0.3))
             cp, ct, _, _ = run_with(candidate, tests_src)
+            _att({'id': t['id'], 'phase': 'repair', 'visible_passed': cp,
+                  'visible_total': ct, 'code_len': len(candidate),
+                  'code_sha': hashlib.sha256(candidate.encode()).hexdigest()[:16]})
             cscore = cp / ct if ct else 0.0
             if cscore > best_score:
                 best_score, best_code = cscore, candidate
@@ -403,6 +417,8 @@ def main():
 
         code = best_code
         ok = graded(code, fam / t['tests'])
+        _att({'id': t['id'], 'phase': 'final', 'hidden': bool(ok),
+              'visible_passed': p, 'visible_total': tot, 'route': route})
         passed += ok
         store.add({'id': t['id'], 'entry': entry, 'spec': t['spec'][:400], 'code': code,
                    'ok': ok, 'sig': '' if ok else sig, 'sig_fixed': sig if ok else '',
