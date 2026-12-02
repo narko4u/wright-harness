@@ -1,0 +1,690 @@
+{
+ "kind": "local-harness",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/bank-hard",
+ "n": 110,
+ "passed": 17,
+ "acc": 0.1545,
+ "samples": 3,
+ "rounds": 1,
+ "memory": false,
+ "prior": false,
+ "hints_used": 0,
+ "priors_used": 0,
+ "tests_rejected": 1,
+ "routes": {
+  "silent": 0,
+  "fresh": 0,
+  "repair": 76
+ },
+ "minutes": 116.7,
+ "peak_gib": 2.62,
+ "backend": "local",
+ "api_usage": {
+  "calls": 0,
+  "in": 0,
+  "out": 0
+ },
+ "results": {
+  "mbpp_6": {
+   "ok": true,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert is_Power_Of_Two(N, N) == False",
+   "route": "repair"
+  },
+  "mbpp_18": {
+   "ok": true,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert str_to_list(\"hello\", \"el\") == \"hlo\"",
+   "route": "repair"
+  },
+  "mbpp_56": {
+   "ok": true,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert rev(N) == True",
+   "route": "repair"
+  },
+  "mbpp_70": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_83": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert get_Char(\"abc\") == \"c\"",
+   "route": "repair"
+  },
+  "mbpp_87": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_90": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_91": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert find_substring(\"\", [\"apple\", \"banana\"]) == False",
+   "route": "repair"
+  },
+  "mbpp_102": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert snake_to_camel(\"HTTP_requests\") == \"httpRequests\"",
+   "route": "repair"
+  },
+  "mbpp_106": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_117": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert list_to_float([[N, N], ['N', 'N']]) == [[N, N], ['N', 'N']]",
+   "route": "repair"
+  },
+  "mbpp_123": {
+   "ok": true,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert amicable_numbers_sum(N) == N",
+   "route": "repair"
+  },
+  "mbpp_124": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert angle_complex(N + 4j) == N",
+   "route": "repair"
+  },
+  "mbpp_160": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_163": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert area_polygon(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_164": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert div_sum(N, N) == False",
+   "route": "repair"
+  },
+  "mbpp_229": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_235": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert even_bit_set_number(N) == N",
+   "route": "repair"
+  },
+  "mbpp_237": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_239": {
+   "ok": true,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert get_total_number_of_sequences(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_248": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert harmonic_sum(N) == N",
+   "route": "repair"
+  },
+  "mbpp_259": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert maximize_elements((N, N), (N, N)) == (N, N)",
+   "route": "repair"
+  },
+  "mbpp_260": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert newman_prime(N) == N",
+   "route": "repair"
+  },
+  "mbpp_264": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert dog_age(N) == N",
+   "route": "repair"
+  },
+  "mbpp_265": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_286": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_290": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert max_length([[N, N], [N, N, N], [N]]) == [[N, N, N]]",
+   "route": "repair"
+  },
+  "mbpp_295": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_299": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert max_aggregate([(N, N), (N, N), (N, N)]) == N",
+   "route": "repair"
+  },
+  "mbpp_301": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_305": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert start_withp(['penguin', 'parrot', 'panda', 'pump']) == ['penguin', 'panda",
+   "route": "repair"
+  },
+  "mbpp_307": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert colon_tuplex((N, N, N, N), N) == (N, N)",
+   "route": "repair"
+  },
+  "mbpp_310": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_391": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert convert_list_dictionary([['a', N], ['b', N]]) == {'a': N, 'b': N}",
+   "route": "repair"
+  },
+  "mbpp_393": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_396": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert check_char(\"abca\") == False",
+   "route": "repair"
+  },
+  "mbpp_398": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert sum_of_digits([N]) == N",
+   "route": "repair"
+  },
+  "mbpp_400": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert extract_freq([(N, N), (N, N), (N, N), (N, N)]) == N",
+   "route": "repair"
+  },
+  "mbpp_407": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert rearrange_bigger(N) == N",
+   "route": "repair"
+  },
+  "mbpp_410": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert min_val([[-N, -N], [N, N], [N, N]]) == [-N]",
+   "route": "repair"
+  },
+  "mbpp_411": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_417": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert group_tuples([(N, N), (N, N), (N, N)]) == N",
+   "route": "repair"
+  },
+  "mbpp_419": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_421": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert concatenate_tuple(('single'), '.') == 'single'",
+   "route": "repair"
+  },
+  "mbpp_424": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert extract_rear((\"x\",)) == (\"x\")",
+   "route": "repair"
+  },
+  "mbpp_430": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert parabola_directrix(N, N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_431": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_432": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert median_trapezium(N, N, N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_433": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_437": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert remove_odd(\"python\") == \"pyh\"",
+   "route": "repair"
+  },
+  "mbpp_440": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_442": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert positive_count([N, -N, N, N, -N]) == N",
+   "route": "repair"
+  },
+  "mbpp_443": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert largest_neg([-N, -N, -N, -N]) == -N",
+   "route": "repair"
+  },
+  "mbpp_444": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert trim_tuple(((N, N, N), (N, N, N, N)), N) == ((N, N), (N, N))",
+   "route": "repair"
+  },
+  "mbpp_445": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_446": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_448": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert cal_sum(N) == N",
+   "route": "repair"
+  },
+  "mbpp_452": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert loss_amount(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_461": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_462": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "AssertionError|assert combinations_list([N, N]) == [[], [N], [N], [N, N]]",
+   "route": "repair"
+  },
+  "mbpp_464": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_468": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert max_product([N, N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_473": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert tuple_intersection([(N, N), (N, N), (N, N)]) == ((N,),)",
+   "route": "repair"
+  },
+  "mbpp_475": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_556": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert find_Odd_Pair([N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_559": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert max_sub_array_sum([N, -N, N, -N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_564": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert count_Pairs([N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_572": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert two_unique_nums([[N, N, N, N], [N, N, N], [N, N, N]]) == [N, N, N, N, N, ",
+   "route": "repair"
+  },
+  "mbpp_574": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert surfacearea_cylinder(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_580": {
+   "ok": true,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert even_ele((N, N, (N, N, (N, N)), N)) == (N, (N, (N,)), N)",
+   "route": "repair"
+  },
+  "mbpp_581": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert surface_Area(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_584": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert find_adverbs(\"quickly and slowly\") == [(\"quickly\", N), (\"slowly\", N)]",
+   "route": "repair"
+  },
+  "mbpp_590": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "NameError|assert polar_rect(N, N) == (N, N)",
+   "route": "repair"
+  },
+  "mbpp_592": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_594": {
+   "ok": true,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert diff_even_odd([N, N, N, N]) == N - N",
+   "route": "repair"
+  },
+  "mbpp_595": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert min_Swaps(\"N\", \"N\") == N",
+   "route": "repair"
+  },
+  "mbpp_603": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert get_ludic(N) == [N, N, N]",
+   "route": "repair"
+  },
+  "mbpp_614": {
+   "ok": false,
+   "self_tests": "1/6",
+   "sig": "TypeError|assert cummulative_sum((N, N, N)) == [N, N, N]",
+   "route": "repair"
+  },
+  "mbpp_615": {
+   "ok": false,
+   "self_tests": "3/6",
+   "sig": "AssertionError|assert average_tuple(((N, N, N), (N, N), (N, N, N, N))) == [N, N, N]",
+   "route": "repair"
+  },
+  "mbpp_617": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_620": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_622": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert get_median([N, N, N], [N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_626": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert triangle_area(N) == N",
+   "route": "repair"
+  },
+  "mbpp_627": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert find_First_Missing([N, N, N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_630": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert adjac((N, N)) == [(N, N), (N, N), (-N, N), (N, -N)]",
+   "route": "repair"
+  },
+  "mbpp_638": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_640": {
+   "ok": false,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert remove_parenthesis(\"((nested))\") == \"\"",
+   "route": "repair"
+  },
+  "mbpp_722": {
+   "ok": false,
+   "self_tests": "0/0",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_735": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_742": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert area_tetrahedron(N) == N",
+   "route": "repair"
+  },
+  "mbpp_749": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_750": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert add_tuple([(N, N)], [N, N]) == [[N, N], (N, N)]",
+   "route": "repair"
+  },
+  "mbpp_751": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert check_min_heap_helper([N, N, N, N, N, N, N]) == False",
+   "route": "repair"
+  },
+  "mbpp_755": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert second_smallest([N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_763": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert find_min_diff([N, N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_765": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert is_polite(N) == True",
+   "route": "repair"
+  },
+  "mbpp_769": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert Diff([N, N, N], [N, N, N]) == [N, N]",
+   "route": "repair"
+  },
+  "mbpp_776": {
+   "ok": false,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert count_vowels(\"hello\") == N",
+   "route": "repair"
+  },
+  "mbpp_777": {
+   "ok": false,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert find_sum([N, N, N, N, N]) == N",
+   "route": "repair"
+  },
+  "mbpp_780": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "TypeError|assert find_combinations([(N, N), (N, N), (N, N)], N) == [(N, N, N, N), (N, N)]",
+   "route": "repair"
+  },
+  "mbpp_783": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "mbpp_797": {
+   "ok": true,
+   "self_tests": "4/6",
+   "sig": "AssertionError|assert sum_odd(N, N) == N",
+   "route": "repair"
+  },
+  "mbpp_802": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert count_rotation([N, N, N, N, N]) == N",
+   "route": "repair"
+  },
+  "fold_accents": {
+   "ok": false,
+   "self_tests": "0/6",
+   "sig": "AssertionError|assert fold_accents(\"caf\u00e9\") == \"cafe\"",
+   "route": "repair"
+  },
+  "syn_mbpp_16_constraints_5256e1": {
+   "ok": true,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "syn_mbpp_20_constraints_f97d0c": {
+   "ok": false,
+   "self_tests": "0/1",
+   "sig": "",
+   "route": ""
+  },
+  "syn_mbpp_86_constraints_3a0ab3": {
+   "ok": false,
+   "self_tests": "6/6",
+   "sig": "",
+   "route": ""
+  },
+  "syn_mbpp_124_subcase_c173c4": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert argument_from_parts(-N, -N) == N",
+   "route": "repair"
+  },
+  "syn_mbpp_264_subcase_b63ac5": {
+   "ok": true,
+   "self_tests": "2/6",
+   "sig": "AssertionError|assert puppy_dog_age(N) == N",
+   "route": "repair"
+  },
+  "syn_mbpp_407_subcase_c44f8c": {
+   "ok": true,
+   "self_tests": "5/6",
+   "sig": "AssertionError|assert next_bigger_single_swap(N) == N",
+   "route": "repair"
+  }
+ }
+}

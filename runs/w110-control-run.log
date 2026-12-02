@@ -1,0 +1,43 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:01<00:02,  1.32s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:41<00:24, 24.00s/it]Fetching 3 files: 100%|██████████| 3/3 [00:41<00:00, 13.73s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<04:53,  1.35it/s]Loading weights:   1%|          | 3/398 [00:00<01:45,  3.74it/s]Loading weights:   2%|▏         | 8/398 [00:01<00:34, 11.35it/s]Loading weights:   4%|▍         | 15/398 [00:01<00:18, 21.26it/s]Loading weights:   6%|▋         | 25/398 [00:01<00:10, 35.29it/s]Loading weights:   8%|▊         | 31/398 [00:01<00:09, 39.73it/s]Loading weights:   9%|▉         | 37/398 [00:01<00:08, 43.29it/s]Loading weights:  12%|█▏        | 47/398 [00:01<00:06, 53.50it/s]Loading weights:  14%|█▎        | 54/398 [00:01<00:06, 56.01it/s]Loading weights:  15%|█▌        | 61/398 [00:01<00:06, 51.93it/s]Loading weights:  18%|█▊        | 70/398 [00:02<00:05, 57.30it/s]Loading weights:  20%|██        | 80/398 [00:02<00:05, 61.11it/s]Loading weights:  22%|██▏       | 87/398 [00:02<00:05, 59.80it/s]Loading weights:  24%|██▎       | 94/398 [00:02<00:05, 51.72it/s]Loading weights:  26%|██▌       | 103/398 [00:02<00:05, 55.04it/s]Loading weights:  28%|██▊       | 113/398 [00:02<00:04, 59.42it/s]Loading weights:  30%|███       | 120/398 [00:02<00:04, 58.75it/s]Loading weights:  32%|███▏      | 126/398 [00:03<00:05, 49.53it/s]Loading weights:  34%|███▍      | 136/398 [00:03<00:04, 55.66it/s]Loading weights:  36%|███▌      | 143/398 [00:03<00:04, 58.62it/s]Loading weights:  38%|███▊      | 150/398 [00:03<00:04, 52.43it/s]Loading weights:  40%|███▉      | 158/398 [00:03<00:04, 54.07it/s]Loading weights:  42%|████▏     | 168/398 [00:03<00:03, 59.21it/s]Loading weights:  44%|████▍     | 175/398 [00:03<00:03, 58.48it/s]Loading weights:  45%|████▌     | 181/398 [00:04<00:04, 51.43it/s]Loading weights:  48%|████▊     | 191/398 [00:04<00:03, 58.10it/s]Loading weights:  51%|█████     | 201/398 [00:04<00:03, 63.05it/s]Loading weights:  52%|█████▏    | 208/398 [00:04<00:03, 62.25it/s]Loading weights:  54%|█████▍    | 215/398 [00:04<00:03, 55.68it/s]Loading weights:  56%|█████▋    | 224/398 [00:04<00:02, 59.59it/s]Loading weights:  59%|█████▉    | 234/398 [00:04<00:02, 65.01it/s]Loading weights:  61%|██████    | 241/398 [00:04<00:02, 64.25it/s]Loading weights:  62%|██████▏   | 248/398 [00:05<00:02, 57.75it/s]Loading weights:  65%|██████▍   | 257/398 [00:05<00:02, 61.39it/s]Loading weights:  67%|██████▋   | 267/398 [00:05<00:01, 66.94it/s]Loading weights:  69%|██████▉   | 274/398 [00:05<00:01, 65.88it/s]Loading weights:  71%|███████   | 281/398 [00:05<00:02, 57.97it/s]Loading weights:  73%|███████▎  | 290/398 [00:05<00:01, 60.81it/s]Loading weights:  75%|███████▌  | 300/398 [00:05<00:01, 65.76it/s]Loading weights:  77%|███████▋  | 307/398 [00:06<00:01, 64.76it/s]Loading weights:  79%|███████▉  | 314/398 [00:06<00:01, 56.46it/s]Loading weights:  81%|████████  | 323/398 [00:06<00:01, 58.76it/s]Loading weights:  84%|████████▎ | 333/398 [00:06<00:01, 61.48it/s]Loading weights:  85%|████████▌ | 340/398 [00:06<00:00, 59.95it/s]Loading weights:  87%|████████▋ | 347/398 [00:06<00:00, 52.92it/s]Loading weights:  89%|████████▉ | 356/398 [00:06<00:00, 56.30it/s]Loading weights:  92%|█████████▏| 366/398 [00:07<00:00, 60.80it/s]Loading weights:  94%|█████████▎| 373/398 [00:07<00:00, 59.90it/s]Loading weights:  95%|█████████▌| 380/398 [00:07<00:00, 53.34it/s]Loading weights:  98%|█████████▊| 389/398 [00:07<00:00, 56.07it/s]Loading weights: 100%|██████████| 398/398 [00:07<00:00, 52.36it/s]
+5/110 passed 4 3.8 min
+10/110 passed 5 7.0 min
+15/110 passed 6 12.3 min
+thermal pause: GPU at 78C, waiting 60s
+20/110 passed 7 19.8 min
+25/110 passed 8 24.2 min
+30/110 passed 8 28.2 min
+thermal pause: GPU at 78C, waiting 60s
+35/110 passed 8 32.8 min
+thermal pause: GPU at 78C, waiting 60s
+thermal pause: GPU at 78C, waiting 60s
+40/110 passed 8 39.1 min
+thermal pause: GPU at 78C, waiting 60s
+45/110 passed 8 43.1 min
+thermal pause: GPU at 78C, waiting 60s
+thermal pause: GPU at 78C, waiting 60s
+50/110 passed 8 49.4 min
+55/110 passed 8 53.6 min
+60/110 passed 8 58.0 min
+thermal pause: GPU at 78C, waiting 60s
+65/110 passed 8 64.0 min
+70/110 passed 9 68.8 min
+thermal pause: GPU at 79C, waiting 60s
+thermal pause: GPU at 78C, waiting 60s
+75/110 passed 10 75.9 min
+thermal pause: GPU at 78C, waiting 60s
+80/110 passed 10 82.1 min
+thermal pause: GPU at 78C, waiting 60s
+thermal pause: GPU at 79C, waiting 60s
+85/110 passed 10 89.6 min
+90/110 passed 10 95.0 min
+thermal pause: GPU at 78C, waiting 60s
+thermal pause: GPU at 78C, waiting 60s
+95/110 passed 11 101.1 min
+100/110 passed 11 105.7 min
+thermal pause: GPU at 79C, waiting 60s
+thermal pause: GPU at 78C, waiting 60s
+105/110 passed 14 112.0 min
+110/110 passed 17 116.7 min
+{"kind": "local-harness", "model": "Qwen/Qwen3-4B-Instruct-2507", "family": "families/bank-hard", "n": 110, "passed": 17, "acc": 0.1545, "samples": 3, "rounds": 1, "memory": false, "prior": false, "hints_used": 0, "priors_used": 0, "tests_rejected": 1, "routes": {"silent": 0, "fresh": 0, "repair": 76}, "minutes": 116.7, "peak_gib": 2.62, "backend": "local", "api_usage": {"calls": 0, "in": 0, "out": 0}}
