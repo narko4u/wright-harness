@@ -48,3 +48,5 @@ Code is released under Apache 2.0. The bank and run artefacts are released under
 Security Division, Empire Labs Pty Ltd. Nulls on a laptop: harness interventions on a 4B code model,
 a denominator audit and one mechanism that works. Technical Report EL-TR-2026-12-01, December 2026.
 ```
+
+Recovered per-item records, pinned at this commit rather than at a moving branch: [P-017 first-success indices](https://github.com/narko4u/wright-harness/tree/597dcb0/runs).
