@@ -1,6 +1,12 @@
 # Wright: artefacts for the technical report
 
-Supporting material for **Nulls on a laptop: harness interventions on a 4B code model, a denominator audit, and one mechanism that works** (Technical Report EL-TR-2026-12-01, Security Division, Empire Labs Pty Ltd).
+Supporting material for **Nulls on a laptop: harness interventions on a 4B code model, a denominator audit and one mechanism that works** (Technical Report EL-TR-2026-12-01, Security Division, Empire Labs Pty Ltd).
+
+## Where to read it
+
+- Report in this repository: [`REPORT.md`](REPORT.md)
+- Kaggle dataset, bank and artefacts: https://www.kaggle.com/datasets/narko4u/wright-hard-bank
+- Kaggle walkthrough, which re-runs the gradability check: https://www.kaggle.com/code/narko4u/wright-hard-bank-walkthrough
 
 ## Contents
 
@@ -32,7 +38,7 @@ The evidence ledger and the working journal are internal and are not released. T
 
 ## Provenance and licence
 
-The prompts derive from MBPP (Austin et al., arXiv:2108.07732), released by Google Research under Apache 2.0. Test files have been rewritten or repaired, and eleven items in this band were corrected after an ungradability defect described in the report. The harness is original work.
+The prompts derive from MBPP (Austin et al., arXiv:2108.07732), released by Google Research under Apache 2.0. Test files have been rewritten or repaired and eleven items in this band were corrected after an ungradability defect described in the report. The harness is original work.
 
 Code is released under Apache 2.0. The bank and run artefacts are released under CC BY 4.0 with the attribution above. See `LICENSE` and `NOTICE`.
 
@@ -40,5 +46,5 @@ Code is released under Apache 2.0. The bank and run artefacts are released under
 
 ```
 Security Division, Empire Labs Pty Ltd. Nulls on a laptop: harness interventions on a 4B code model,
-a denominator audit, and one mechanism that works. Technical Report EL-TR-2026-12-01, December 2026.
+a denominator audit and one mechanism that works. Technical Report EL-TR-2026-12-01, December 2026.
 ```
