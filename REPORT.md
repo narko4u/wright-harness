@@ -162,6 +162,8 @@ The k=8 selection result in section 5 is not a separate run. It is computed from
 
 `runs/ab-bon3-200-1.json`, `runs/ab-bon3-200-2.json`, `runs/ab-bon3-1.json`, `runs/ab-bon3-sub60-1.json`, `runs/p013.json`, `runs/p017-paired.json`, `runs/weights-combined.json`, `runs/p003-hold60.json`, `runs/gepa-test60.json`, `runs/p004r-hold60-rerun.json`, `runs/p009-mem.json`, `runs/local-agent-devpool20.json`, `runs/m1-ctl-20.json`, `runs/m1-route-20.json`, `runs/baseline-fixed-20.json`, `runs/baseline-fixed-ctl-20.json`, `runs/p011-9b-report.json`, `runs/w110-control-summary.json`.
 
+The runner that produced the repaired control ships as `runs/w110-control.py`, sha256 prefix 8623105c and reproduces the quoted settings exactly: three samples, one round, routing disabled, memory disabled, 240 seconds per task. It predates the delivery fix and writes its result only to the platform that ran it, which is why the summary had to be copied from the kernel log.
+
 One ledger row is deliberately absent from the table: T5, a single-seed gate demonstration on eight held-out tasks whose own report records that a difference of one task is not evidence either way. It is a test of the acceptance gate, not a route and counting it as a result would have inflated the route count by one.
 
 ## References
