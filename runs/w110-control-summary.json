@@ -1,0 +1,30 @@
+{
+ "kind": "local-harness",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "family": "families/bank-hard",
+ "n": 110,
+ "passed": 17,
+ "acc": 0.1545,
+ "samples": 3,
+ "rounds": 1,
+ "memory": false,
+ "prior": false,
+ "hints_used": 0,
+ "priors_used": 0,
+ "tests_rejected": 1,
+ "routes": {
+  "silent": 0,
+  "fresh": 0,
+  "repair": 76
+ },
+ "minutes": 116.7,
+ "peak_gib": 2.62,
+ "backend": "local",
+ "api_usage": {
+  "calls": 0,
+  "in": 0,
+  "out": 0
+ },
+ "_source": "printed summary from Kaggle kernel narko4u/wright-110-control log; full result.json not retrieved because the output API was rate limited",
+ "_kernel": "narko4u/wright-110-control"
+}
