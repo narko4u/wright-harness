@@ -10,28 +10,41 @@ Technical Report EL-TR-2026-12-01 · 2 December 2026
 
 ## Abstract
 
-Small language models are now cheap enough to run on a laptop and harness engineering is widely claimed to recover much of the gap to larger models. We test that claim under a fixed budget on a hard algorithmic code bank of 110 items, using a 4B instruction model at reduced precision on a single consumer GPU with 4GB of memory. We report twelve recorded comparisons across eight mechanisms, plus four comparisons run after a bank repair. Exactly one mechanism produced a confirmed effect and it is the same mechanism in every case: draw several attempts and select on whether the code passes its tests. On the easy band with a hosted API model, best-of-three added 8.0 and 10.5 points across two 200-item replications (p 0.0025 and p 0.0001). On the hard band with the 4B, selection at eight attempts moved the result from 13 to 22 of the 99 gradable items, an increase of 9.09 points (exact McNemar p 0.00195). We attribute both to purchased compute rather than to a smarter policy. Every other mechanism was null, including supervised fine-tuning on 566 harvested traces, a 2.25x parameter increase to a 9B model, a memory store, procedure search, failure-class routing tested twice and a stricter test-writing prompt. We also report a denominator defect found during the work: eleven of the 110 hard items were ungradable by construction because their assertions named a function other than the one under test. On the twenty-item development slice the defect hid more than half of the measured capability, taking the score from 3 to 7 of 20 once repaired. On the full bank it cost one item and the repaired baseline measured end to end is 17 of 110 at three samples or 0.1545. We publish the detection lint, the repaired bank, the harness and the run artefacts and we restate every affected number.
+Small language models are now cheap enough to run on a laptop and harness engineering is widely claimed to recover much of the gap to larger models. We test that claim under a fixed budget on a hard algorithmic code bank of 110 items, using a 4B instruction model at 4-bit precision measured on a hosted 16GB GPU. Peak memory is 2.6GiB, so the same weights run on a 4GB laptop GPU, but no measurement in this report was taken on that hardware; the laptop is a capability of the stack, not the venue of the study. We report twelve recorded comparisons across eight mechanisms, plus four comparisons run after a bank repair. One result is confirmed and it is inference scaling rather than a harness policy: count an item correct if any of several sampled attempts passes its tests. On the easy band with a hosted API model, best-of-three added 8.0 and 10.5 points across two 200-item replications (p 0.0025 and p 0.0001). On the hard band with the 4B, counting an item correct if any of eight attempts passed its hidden tests moved the score from 13 to 22 of the 99 gradable items, an increase of 9.09 points (exact two-sided McNemar p 0.0039). That number is an oracle ceiling: the eight attempts were graded against the hidden tests, not filtered by a selector that could be deployed. The distance between the ceiling and a real selector is left open here. We attribute both to purchased compute rather than to a smarter policy. Every other mechanism was null, including supervised fine-tuning on 566 harvested traces, a 2.25x parameter increase to a 9B model, a memory store, procedure search, failure-class routing tested twice and a stricter test-writing prompt. We also report a denominator defect found during the work: eleven of the 110 hard items were ungradable by construction because their assertions named a function other than the one under test. On the twenty-item development slice the defect hid more than half of the measured capability, taking the score from 3 to 7 of 20 once repaired. On the full bank it cost one item and the repaired baseline measured end to end is 17 of 110 at three samples or 0.1545. We publish the detection lint, the repaired bank, the harness and the run artefacts and we restate every affected number.
 
 ## Findings
 
-- **One mechanism works and it is not a policy.** Verification-gated sampling is the only intervention with a confirmed effect and it is confirmed on two different substrates. Its size scales with the number of attempts, not with any change to the model or the prompt.
+- **One mechanism works and it is not a policy.** Counting an item correct when any attempt passes it is the only intervention with a confirmed effect and it is confirmed on two different substrates. Its size scales with the number of attempts, not with any change to the model or the prompt. On the hard band the attempts were graded against hidden tests, so that arm is an oracle ceiling rather than a selector that can be deployed.
 - **Weights, fine-tuning, memory, procedures, routing and prompt tightening all nulled.** Twelve comparisons, eight mechanisms, one repeated result.
 - **A tenth of the bank was ungradable.** Eleven of 110 items could not be passed by any program. On the development slice that defect doubled the apparent effect of every earlier measurement.
-- **The defect cost one item on the full bank and five on the slice.** The repaired 110-item control scores 17 of 110 at three samples. The damaged figure was 16.
+- **The defect cost one item on the full bank and four on the slice.** The repaired 110-item control scores 17 of 110 at three samples. The damaged figure was 16. On the slice the repaired score is 7 of 20 against 3 of 20, four items.
 - **110 items cannot resolve small effects.** The paired confidence interval at this size is roughly minus 9 to plus 7 points. A three-point harness effect would be invisible.
-- **Nulls are the deliverable as much as the gain.** Each one closes a route and stops it being retried, by us or by anyone reading.
+- **Nulls are the deliverable as much as the gain.** Each one rules out an effect larger than the interval and stops a route being retried blindly, by us or by anyone reading. At this sample size a null is not proof of absence.
+
+## Corrections in this revision
+
+This is revision 2 of the report and it exists because an adversarial review of the published artefact found errors that change reading, not just wording. Each correction is listed with the evidence that produced it.
+
+1. **Substrate.** Revision 1 described the 4B arms as run on a single consumer GPU with 4GB of memory. The run record for the hard-band arms, `runs/p017-paired.json`, records `env.gpus` as two `Tesla T4` units of 14.6GiB and the repaired 110-item control ran as a hosted kernel with GPU enabled. Peak use of 2.6GiB is a footprint measurement, not evidence about the device that produced the numbers. Every 4B number in this report was measured on a hosted 16GB part.
+2. **Statistic convention.** Revision 1 printed p 0.00195 and called it exact McNemar. For nine discordant pairs all in one direction, the two-sided exact value is 2/512 = 0.0039 and 0.00195 is the one-sided value. The report now prints the two-sided value and names the convention.
+3. **Oracle versus selector.** Revision 1 said eight attempts were filtered by the visible tests. In the arm that produced the count, each attempt was graded against the item's hidden tests and the item was marked solved at the first attempt that passed. That is pass@8 as an oracle ceiling. No selector that must choose on visible evidence alone was measured, so no claim about a deployable selection policy is supported by this data.
+4. **Arithmetic in the Findings.** Revision 1 said the bank defect cost five items on the development slice. The slice moves from 3 to 7 of 20, which is four items. Five was the number of defective items present in the slice.
+5. **Scope of a null.** Revision 1 said each null closes a route. Section 8 says a null at this sample size only rules out effects larger than the interval. The Findings now match Section 8.
+
+Two further defects are code defects in the published harness and are disclosed rather than repaired in this revision. The adversarial-test route appends tests without rescoring the incumbent, so an incumbent at a perfect visible score cannot be displaced on the enlarged test set; historical routing nulls are therefore confounded and are not evidence of causation. And the harness executes generated code in a temporary directory with a shared interpreter and inherited environment, which is not an isolation boundary; results should be reproduced behind an external sandbox before any deployment claim.
+
 
 ## 1. The setting
 
-The subject is a 4B instruction model, `Qwen/Qwen3-4B-Instruct-2507`, quantised to 4-bit and run on a laptop GPU with 4GB of memory. Peak memory during a scored run is 2.6GiB. This is the constraint that matters for the claims below: everything reported here on the local model is reproducible on hardware that costs less than a month of API credit and the memory ceiling is part of the result rather than an inconvenience.
+The subject is a 4B instruction model, `Qwen/Qwen3-4B-Instruct-2507`, quantised to 4-bit. Every 4B measurement in this report was taken on a hosted 16GB GPU part, where peak memory during a scored run is 2.6GiB. The same weights fit and run on a 4GB laptop GPU, but no number here was measured on one and this revision says so rather than letting the framing imply otherwise. This is the constraint that matters for the claims below: everything reported here on the local model is reproducible on hardware that costs less than a month of API credit and the memory ceiling is part of the result rather than an inconvenience.
 
 The harness wraps that model in a loop. It writes a function, runs the visible tests and repairs on failure. Attempts, samples and rounds are configuration rather than code. The harness is the object of study and the weights are held fixed throughout except where a comparison explicitly changes them.
 
-Not every comparison was run on the laptop. The early easy-band work used a hosted API model and the table records the substrate for each row rather than pooling them. Mixing substrates inside one number would be the kind of error this report exists to criticise.
+Not every comparison was run on the 4B. The early easy-band work used a hosted API model and the table records the substrate for each row rather than pooling them. Mixing substrates inside one number would be the kind of error this report exists to criticise.
 
 ## 2. The bank
 
-The bank contains 644 items: 529 easy, 110 hard and 5 of intermediate difficulty. The hard band is the measurement surface for every claim about the laptop model, because the easy band saturates and because easy-band improvement has repeatedly failed to transfer.
+The bank contains 644 items: 529 easy, 110 hard and 5 of intermediate difficulty. The hard band is the measurement surface for every claim about the 4B model, because the easy band saturates and because easy-band improvement has repeatedly failed to transfer.
 
 ### 2.1 The defect
 
@@ -59,7 +72,7 @@ Every number in this report traces to a committed run artefact listed in Appendi
 
 ## 4. Results
 
-Twelve recorded comparisons across eight mechanisms. Substrate is the model each arm ran on: `4B` is the laptop model, `API` is the hosted model used for early easy-band work, `0.5B` and `1.5B` are smaller local coder models, `9B` is the larger local model in section 4.2. Band is the evaluation set, n the number of paired items and p the exact McNemar value where one is defined.
+Twelve recorded comparisons across eight mechanisms. Substrate is the model each arm ran on: `4B` is the 4B model measured on a hosted 16GB GPU, `API` is the hosted model used for early easy-band work, `0.5B` and `1.5B` are smaller local coder models, `9B` is the larger local model in section 4.2. Band is the evaluation set, n the number of paired items and p the exact two-sided McNemar value where one is defined.
 
 Rows marked before repair were scored against the bank that still contained the eleven ungradable items. Their rates are quoted as measured. Section 5 restates the two that matter on the 99 gradable items.
 
@@ -94,7 +107,7 @@ Five comparisons were run after the bank repair and are reported separately beca
 
 Every confirmed effect in this record comes from drawing more attempts and selecting on execution. That is worth stating precisely, because it distinguishes two things that are often conflated: improving the model's distribution and improving the selection over a distribution it already has.
 
-The k=8 result is 13 of 110 at one greedy attempt rising to 22 of 110 with eight attempts filtered by the visible tests. Eleven of those 110 items could never be passed by either arm, so they contribute nothing but noise to both rates. On the 99 gradable items the same counts read 13 of 99 or 0.1313, against 22 of 99 or 0.2222: a gain of 9.09 points at exact McNemar p 0.00195. Removing the impossible items raises both rates and raises the delta and it cannot change the discordant counts, because an item that fails in both arms is neither a gain nor a loss. The p value is therefore identical under either denominator. Pass@3 is 16 of 110 or 16 of 99 on the gradable set.
+The k=8 result is 13 of 110 at one greedy attempt rising to 22 of 110 when an item counts as solved if any of eight attempts passes the hidden tests. The eight attempts were graded against the hidden tests in the run that produced them, so this is pass@8 as an oracle over hidden tests, not the harness's visible-test filter and not a selector whose accuracy has been measured. Eleven of those 110 items could never be passed by either arm, so they contribute nothing but noise to both rates. On the 99 gradable items the same counts read 13 of 99 or 0.1313, against 22 of 99 or 0.2222: a gain of 9.09 points at exact two-sided McNemar p 0.0039, one-sided 0.00195. Removing the impossible items raises both rates and raises the delta and it cannot change the discordant counts, because an item that fails in both arms is neither a gain nor a loss. The p value is therefore identical under either denominator. Pass@3 is 16 of 110 or 16 of 99 on the gradable set.
 
 The arms are nested: the treated arm sees strictly more computation than the control. A fair reading is that eight attempts buy a better chance of at least one pass, which is a compute purchase at a known price, not evidence of a smarter agent.
 
@@ -136,12 +149,12 @@ Neither result supports the strong claim that the harness contributes as much as
 
 ## 9. Threats to validity
 
-- One model family, one bank, one laptop, one language. Nothing here establishes transfer to another domain.
+- One model family, one bank, one device class, one language. Nothing here establishes transfer to another domain.
 - The bank is derived from a public corpus and inherits its style, its difficulty curve and its test conventions.
 - The k=8 gain was measured on the pre-repair bank, so its denominator is restated here rather than re-measured. A k=8 run on the repaired bank has not been executed.
 - Hidden tests are our own. A production task with no tests would not permit execution-gated selection at all.
 - The development slice is twenty items. Three of the four post-repair comparisons use it and a one-item difference is reported as a one-item difference rather than as a rate.
-- The early easy-band results ran on a hosted API model, not the laptop model. They are labelled as such and are not pooled with the local results.
+- The early easy-band results ran on a hosted API model, not the 4B. They are labelled as such and are not pooled with the local results.
 - The repaired-bank control is recorded from the kernel's printed summary because the platform's output API was rate limited at the time of writing. The summary fields are reproduced verbatim in the artefact; the per-item file was not retrieved.
 
 ## 10. Artefacts
