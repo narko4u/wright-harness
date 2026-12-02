@@ -1,0 +1,33 @@
+{
+ "kind": "p017-adapter-manifest",
+ "retrieved": "2026-12-02T08:38:15Z",
+ "source": "kernel output of narko4u/p017-qlora-paired, file mtimes 2026-11-30T18:04Z",
+ "private_location": "hf dataset Narko4u/wright-runs, path adapters/p017",
+ "base_model": "unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit",
+ "files": {
+  "adapter_model.safetensors": {
+   "sha256": "d2fb5e717c2c1d0ba226e05247d1035c2585dc8c43003e8d2bf359f75f8b57c2",
+   "bytes": 132187888
+  },
+  "adapter_config.json": {
+   "sha256": "03aa85bd22910e63ae12f4554616b5131394b353a685d1d41473d0fd14d219a6",
+   "bytes": 1339
+  },
+  "tokenizer.json": {
+   "sha256": "476870a1f2fb6f6a2759a6ede2383bf9d5d738f17844563b65c91965b722ae09",
+   "bytes": 11422924
+  },
+  "tokenizer_config.json": {
+   "sha256": "a47993638e157bd9a5664ed3e98d4c3badc328f9f3a833e328f1c6aaae7eb1fb",
+   "bytes": 5131
+  },
+  "chat_template.jinja": {
+   "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+   "bytes": 4040
+  }
+ },
+ "control_artefact": {
+  "file": "w110-control-items.json",
+  "sha256": "ba6505e944c5dd3b48be6bb4ca4a5bf3ef27175ea606b91eb7f3e3a57b58f778"
+ }
+}
