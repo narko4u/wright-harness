@@ -50,3 +50,14 @@ a denominator audit and one mechanism that works. Technical Report EL-TR-2026-12
 ```
 
 Recovered per-item records, pinned at this commit rather than at a moving branch: [P-017 first-success indices](https://github.com/narko4u/wright-harness/tree/597dcb0/runs).
+
+## Execution provider
+
+`harness/local_harness.py` runs candidate code through a swappable provider, chosen with `--sandbox`.
+`auto`, the default, prefers `unshare`: a user namespace with a private mount table that masks
+`/home/vault`, `/mnt/c` and `/mnt/d` with empty tmpfs and empties the environment before the candidate
+starts. `inproc` reproduces the historical behaviour and exists only so old numbers can be explained.
+
+Verified by `harness/test_seams.py`, which proves a passing candidate scores, a failing one does not,
+the environment carries no credentials, the vault is not listable from inside, a timeout stays a
+timeout, and the run key changes when the item set changes.

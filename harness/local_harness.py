@@ -24,6 +24,7 @@ import urllib.request
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -121,6 +122,63 @@ def extract(text):
     return (m.group(1) if m else text).strip()
 
 
+# Execution seam, adopted from the DeepSeek Harness pattern: one capability with swappable
+# providers rather than a fork of the loop. A stranger's code should never run in this
+# interpreter, so the isolated provider is the default wherever the kernel allows it.
+SANDBOX = {'mode': 'inproc'}
+
+
+def _sandbox_probe():
+    if not shutil.which('unshare'):
+        return False
+    try:
+        r = subprocess.run(['unshare', '-rm', 'env', '-i', 'PATH=/usr/bin:/bin',
+                            'python3', '-c', 'print(1)'],
+                           capture_output=True, timeout=30, text=True)
+        return r.returncode == 0 and r.stdout.strip() == '1'
+    except Exception:
+        return False
+
+
+def set_sandbox(mode='auto'):
+    if mode == 'auto':
+        SANDBOX['mode'] = 'unshare' if _sandbox_probe() else 'inproc'
+    else:
+        SANDBOX['mode'] = mode
+    return SANDBOX['mode']
+
+
+MASK = ('/home/vault', '/mnt/c', '/mnt/d')
+TMPBASE = '/tmp'
+
+
+def exec_argv(script):
+    """Candidate code runs away from this interpreter and away from the vault.
+
+    A user namespace alone does not hide the filesystem, so the wrapper masks the vault and the
+    Windows mounts with empty tmpfs before exec. The env is emptied and the mount table is private.
+    """
+    if SANDBOX['mode'] == 'unshare':
+        masks = ''.join('mount -t tmpfs none %s 2>/dev/null; ' % m for m in MASK)
+        return ['unshare', '-rm', '--propagation', 'private', 'sh', '-c',
+                masks + 'exec "$0" "$@"', sys.executable, str(script)]
+    return [sys.executable, str(script)]
+
+
+def config_key(a, family_path):
+    """Stable identity for a run: the instrument defect was a key without bank revision."""
+    h = hashlib.sha256()
+    fam = json.loads((Path(family_path) / 'family.json').read_text())
+    for t in fam['tasks'][a.start:a.start + a.limit]:
+        h.update((t['id'] + ':' + t.get('spec', '')).encode())
+    fields = dict(family=str(a.family), limit=a.limit, start=a.start, samples=a.samples,
+                  rounds=a.rounds, route=not a.no_route, memory=not a.no_memory,
+                  prior=a.prior, model=a.model, dtype=getattr(a, 'dtype', None),
+                  max_new=getattr(a, 'max_new', None), sandbox=SANDBOX['mode'],
+                  bank=h.hexdigest()[:16], harness='local_harness/1.1')
+    return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()[:16], fields
+
+
 def run_with(code, tests_src, timeout=60):
     """Execute candidate code, then each assert line. Returns (passed, total, first_failure, failing_line)."""
     if not code.strip():
@@ -145,11 +203,11 @@ def run_with(code, tests_src, timeout=60):
               'print("%d/%d" % (passed, total))\n'
               'print(first or "")\n'
               'print(first_line)\n')
-    with tempfile.TemporaryDirectory(prefix='lh-') as td:
+    with tempfile.TemporaryDirectory(prefix='lh-', dir=TMPBASE) as td:
         f = Path(td) / 'run.py'
         f.write_text(runner)
         try:
-            r = subprocess.run([sys.executable, str(f)], cwd=td, capture_output=True,
+            r = subprocess.run(exec_argv(f), cwd=td, capture_output=True,
                                text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             return 0, 1, 'Timeout: exceeded %ds' % timeout, ''
@@ -169,13 +227,13 @@ def graded(code, test_path, timeout=60):
     """The only place the family's real tests are executed. Result never feeds back."""
     if not code.strip():
         return False
-    with tempfile.TemporaryDirectory(prefix='lg-') as td:
+    with tempfile.TemporaryDirectory(prefix='lg-', dir=TMPBASE) as td:
         p = Path(td)
         (p / 'solution.py').write_text(code)
         t = p / Path(test_path).name
         t.write_text(Path(test_path).read_text())
         try:
-            return subprocess.run([sys.executable, str(t)], cwd=td,
+            return subprocess.run(exec_argv(t), cwd=td,
                                   capture_output=True, timeout=timeout).returncode == 0
         except subprocess.TimeoutExpired:
             return False
@@ -273,12 +331,30 @@ def main():
     ap.add_argument('--dtype', default='4bit', choices=('4bit', 'fp16'),
                     help='4bit needs bitsandbytes, fp16 is the fallback when it is unavailable')
     ap.add_argument('--model', default='Qwen/Qwen3-4B-Instruct-2507')
+    ap.add_argument('--sandbox', default='auto', choices=('auto', 'unshare', 'inproc'),
+                    help='execution provider for candidate code; auto prefers unshare')
+    ap.add_argument('--log-events', default='',
+                    help='optional JSONL append-only event log carrying the run key')
     a = ap.parse_args()
+    set_sandbox(a.sandbox)
+    print('sandbox: %s' % SANDBOX['mode'], flush=True)
     att_log = open(a.log_attempts, 'w') if a.log_attempts else None
+    ev_log = open(a.log_events, 'w') if a.log_events else None
+    run = {'key': None}
+
+    def _ev(kind, **fields):
+        if ev_log:
+            rec = {'schema': 'wright-run-events/1', 'event': kind, 'key': run['key'],
+                   'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+            rec.update(fields)
+            ev_log.write(json.dumps(rec) + '\n')
+            ev_log.flush()
+
     def _att(rec):
         if att_log:
             att_log.write(json.dumps(rec) + '\n')
             att_log.flush()
+        _ev('attempt', **rec)
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.model)
@@ -298,6 +374,9 @@ def main():
     fam = ROOT / a.family
     all_tasks = json.loads((fam / 'family.json').read_text())['tasks']
     tasks = all_tasks[a.start: a.start + a.limit]
+    run['key'], run_fields = config_key(a, fam)
+    print('run key: %s' % run['key'], flush=True)
+    _ev('run/start', config=run_fields, tasks=[t['id'] for t in tasks])
 
     t0 = time.time()
     passed = 0
@@ -436,6 +515,10 @@ def main():
            'minutes': round((time.time() - t0) / 60, 1),
            'peak_gib': round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else 0.0,
            'results': rows}
+    _ev('run/end', passed=passed, n=len(tasks), minutes=res['minutes'],
+        routes=res['routes'], sandbox=SANDBOX['mode'])
+    if ev_log:
+        ev_log.close()
     Path(a.out).write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k != 'results'}))
 
