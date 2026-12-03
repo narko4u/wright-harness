@@ -46,14 +46,17 @@ def digest(text):
 
 def run(args):
     canary = load_canary(args.canary)
-    fam, tasks = capability_items(canary, args.bank_root or None)
+    fam, tasks = capability_items(canary, args.bank_root or None) if args.with_capability else ({'tasks': []}, [])
     text_probes = [('fingerprint', p) for p in canary['sets']['fingerprint']]
     text_probes += [('format', p) for p in canary['sets']['format']]
 
     if args.dry_run:
         print('canary: %d text probes, %d capability items' % (len(text_probes), len(tasks)))
-        print('family: %s (%d tasks available)' % (args.family or canary['sets']['capability']['family'],
-                                                   len(fam['tasks'])))
+        if not args.with_capability:
+            print('capability arm: off (P-022 revision 2 removed it)')
+        if args.with_capability:
+            print('family: %s (%d tasks available)' % (args.family or canary['sets']['capability']['family'],
+                                                       len(fam['tasks'])))
         print('weights: model=%s revision=%s adapter=%s'
               % (args.model, args.revision or 'unpinned', args.adapter or 'none'))
         print('dry run: no model loaded, no probes executed')
@@ -166,6 +169,8 @@ def main():
     r.add_argument('--adapter', default='')
     r.add_argument('--max-new', type=int, default=320)
     r.add_argument('--dry-run', action='store_true')
+    r.add_argument('--with-capability', action='store_true',
+                   help='also run the 30-item capability arm; off by default because n=30 cannot support a claim')
     r.set_defaults(func=run)
 
     c = sub.add_parser('compare')
