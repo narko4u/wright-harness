@@ -165,6 +165,42 @@ def exec_argv(script):
     return [sys.executable, str(script)]
 
 
+def file_digest(path, limit_bytes=512 * 1024 * 1024):
+    """Stream a file into sha256 so a weight or adapter file can be pinned without loading it."""
+    h = hashlib.sha256()
+    n = 0
+    with open(path, 'rb') as f:
+        while True:
+            b = f.read(1 << 20)
+            if not b:
+                break
+            h.update(b)
+            n += len(b)
+            if n > limit_bytes:
+                return {'digest': h.hexdigest(), 'bytes': n, 'truncated': True}
+    return {'digest': h.hexdigest(), 'bytes': n, 'truncated': False}
+
+
+def weight_provenance(a):
+    """What the run actually executed, not what the config claimed.
+
+    Records the base model identifier and revision, and the digest of the adapter or checkpoint
+    file when one is supplied. An unpinned run says so explicitly rather than leaving the field
+    out, because a missing key reads the same as an unexamined one.
+    """
+    prov = {'model': a.model, 'model_revision': getattr(a, 'model_revision', '') or 'unpinned',
+            'adapter': None}
+    path = getattr(a, 'adapter', '') or ''
+    if path:
+        p = Path(path)
+        if p.exists() and p.is_file():
+            d = file_digest(p)
+            prov['adapter'] = {'file': p.name, **d}
+        else:
+            prov['adapter'] = {'file': p.name, 'error': 'not found'}
+    return prov
+
+
 def config_key(a, family_path):
     """Stable identity for a run: the instrument defect was a key without bank revision."""
     h = hashlib.sha256()
@@ -175,7 +211,8 @@ def config_key(a, family_path):
                   rounds=a.rounds, route=not a.no_route, memory=not a.no_memory,
                   prior=a.prior, model=a.model, dtype=getattr(a, 'dtype', None),
                   max_new=getattr(a, 'max_new', None), sandbox=SANDBOX['mode'],
-                  bank=h.hexdigest()[:16], harness='local_harness/1.1')
+                  weights=weight_provenance(a), bank=h.hexdigest()[:16],
+                  harness='local_harness/1.2')
     return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()[:16], fields
 
 
@@ -331,6 +368,10 @@ def main():
     ap.add_argument('--dtype', default='4bit', choices=('4bit', 'fp16'),
                     help='4bit needs bitsandbytes, fp16 is the fallback when it is unavailable')
     ap.add_argument('--model', default='Qwen/Qwen3-4B-Instruct-2507')
+    ap.add_argument('--model-revision', default='',
+                    help='the checkpoint revision actually loaded; empty records it as unpinned')
+    ap.add_argument('--adapter', default='',
+                    help='optional adapter or checkpoint file; its sha256 joins the run key')
     ap.add_argument('--sandbox', default='auto', choices=('auto', 'unshare', 'inproc'),
                     help='execution provider for candidate code; auto prefers unshare')
     ap.add_argument('--log-events', default='',

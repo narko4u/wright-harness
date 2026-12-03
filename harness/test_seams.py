@@ -70,5 +70,33 @@ if fam.exists():
 else:
     check('bank-hard family present for key test', False, str(fam))
 
+# Weight provenance: an edit to the weights must change the run key.
+import tempfile, os
+if fam.exists():
+    base = types.SimpleNamespace(family='../bank/bank-hard', limit=5, start=0, samples=3,
+                                 rounds=1, no_route=True, no_memory=True, prior=False,
+                                 model='m', dtype='4bit', max_new=None, adapter='', model_revision='')
+    k_unpinned, f_unpinned = lh.config_key(base, fam)
+    check('unpinned weights are recorded, not omitted',
+          f_unpinned['weights']['model_revision'] == 'unpinned' and f_unpinned['weights']['adapter'] is None)
+    with tempfile.NamedTemporaryFile('wb', suffix='.safetensors', delete=False) as fh:
+        fh.write(b'weights-v1' * 1000)
+        w1 = fh.name
+    with tempfile.NamedTemporaryFile('wb', suffix='.safetensors', delete=False) as fh:
+        fh.write(b'weights-v2' * 1000)
+        w2 = fh.name
+    base.adapter = w1
+    k_a1, f_a1 = lh.config_key(base, fam)
+    base.adapter = w2
+    k_a2, _ = lh.config_key(base, fam)
+    check('adapter digest is recorded with byte count',
+          f_a1['weights']['adapter']['bytes'] == 10000 and len(f_a1['weights']['adapter']['digest']) == 64)
+    check('different weights produce a different run key', k_a1 != k_a2, '%s vs %s' % (k_a1, k_a2))
+    base.model_revision = 'rev-abc'
+    k_rev, f_rev = lh.config_key(base, fam)
+    check('model revision joins the key', k_rev != k_a2 and f_rev['weights']['model_revision'] == 'rev-abc')
+    for w in (w1, w2):
+        os.unlink(w)
+
 print('\n%d failure(s)' % len(fails))
 sys.exit(1 if fails else 0)
