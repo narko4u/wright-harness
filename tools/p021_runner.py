@@ -42,10 +42,30 @@ def select(attempts):
                                            r['code_len'], r['seed_index']))[0]['seed_index']
 
 
+def _test_path(args, task, which):
+    """Resolve the visible or hidden test file for a task and refuse same-file setups."""
+    d = Path(args.visible_dir) if which == 'visible' else Path(args.hidden_dir)
+    return d / Path(task['tests']).name
+
+
+def _guard_split(args):
+    """A test set cannot be its own holdout. Refuse before any sample is taken."""
+    vd, hd = Path(args.visible_dir).resolve(), Path(args.hidden_dir).resolve()
+    if vd == hd:
+        print('refusing: visible and hidden resolve to the same directory (%s)' % vd)
+        return False
+    if not vd.is_dir() or not hd.is_dir():
+        print('refusing: missing visible or hidden test directory')
+        return False
+    return True
+
+
 def pool(args):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    if not _guard_split(args):
+        return 2
     fam = Path(args.family_dir) if args.family_dir else Path(args.bank_root) / 'bank' / args.family
     tasks = json.loads((fam / 'family.json').read_text())['tasks'][:args.limit]
     tok = AutoTokenizer.from_pretrained(args.model, revision=args.revision or None)
@@ -61,7 +81,7 @@ def pool(args):
     out = open(args.out + '.pool.jsonl', 'w')
     for t in tasks:
         entry = t.get('entry', t['id'])
-        tests_src = (fam / t['tests']).read_text()
+        tests_src = _test_path(args, t, 'visible').read_text()
         user = 'Task: %s\n\nDefine exactly the function named %s.' % (t['spec'], entry)
         prompt = lh.chat(SYSTEM, user)
         attempts = []
@@ -96,6 +116,8 @@ def grade(args):
     fam = Path(args.family_dir) if args.family_dir else Path(args.bank_root) / 'bank' / args.family
     tasks = {t['id']: t for t in json.loads((fam / 'family.json').read_text())['tasks']}
 
+    if not _guard_split(args):
+        return 2
     items = [json.loads(line) for line in pool_path.read_text().splitlines() if line.strip()]
     bad = [it['task'] for it in items if len(it['attempts']) != args.pool
            or sum(1 for a in it['attempts'] if a['selected']) != 1]
@@ -108,7 +130,7 @@ def grade(args):
         t = tasks[it['task']]
         flags = []
         for a in it['attempts']:
-            hidden = lh.graded(a['code'], fam / t['tests']) if a['code'].strip() else False
+            hidden = lh.graded(a['code'], _test_path(args, t, 'hidden')) if a['code'].strip() else False
             flags.append(bool(hidden))
             row = {k: a[k] for k in ('task', 'seed_index', 'seed', 'visible_passed', 'visible_total',
                                      'code_len', 'code_sha', 'selected')}
@@ -131,6 +153,8 @@ def main():
     p.add_argument('--bank-root', default='')
     p.add_argument('--family', default='bank-hard')
     p.add_argument('--family-dir', default='', help='absolute path to a family directory; overrides bank-root')
+    p.add_argument('--visible-dir', required=True, help='directory holding the visible tests the selector may use')
+    p.add_argument('--hidden-dir', required=True, help='directory holding held-out tests, never shown to selection')
     p.add_argument('--limit', type=int, default=110)
     p.add_argument('--pool', type=int, default=8)
     p.add_argument('--seed-base', type=int, default=1000)
@@ -146,6 +170,8 @@ def main():
     g.add_argument('--bank-root', default='')
     g.add_argument('--family', default='bank-hard')
     g.add_argument('--family-dir', default='')
+    g.add_argument('--visible-dir', required=True)
+    g.add_argument('--hidden-dir', required=True)
     g.add_argument('--pool', type=int, default=8)
     g.set_defaults(func=grade)
 

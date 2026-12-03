@@ -9,24 +9,41 @@
   "items": 110,
   "pool_size": 8,
   "temperature": 0.85,
-  "seeds": [1000, 1007],
+  "seeds": [
+    1000,
+    1007
+  ],
   "attempt_rows": 880,
   "complete_items": 110,
   "faulted_items": 0,
   "selection_rule_violations": 0,
   "deployed_selected_pass": 25,
   "deployed_rate": 0.2273,
-  "deployed_wilson": [0.159, 0.314],
+  "deployed_wilson": [
+    0.159,
+    0.314
+  ],
   "oracle_pass": 26,
   "oracle_rate": 0.2364,
-  "oracle_wilson": [0.167, 0.324],
+  "oracle_wilson": [
+    0.167,
+    0.324
+  ],
   "selector_loss_items": 1,
   "selector_loss_rate": 0.0091,
-  "selector_loss_wilson": [0.002, 0.050],
-  "lost_items": ["fold_accents"],
+  "selector_loss_wilson": [
+    0.002,
+    0.05
+  ],
+  "lost_items": [
+    "fold_accents"
+  ],
   "auc_all_attempts": 0.944,
   "auc_selected": 0.976,
-  "auc_selected_ci95": [0.921, 1.0],
+  "auc_selected_ci95": [
+    0.921,
+    1.0
+  ],
   "preregistered_decision": "gap of at least 5 items and AUC below 0.6 required for the verifier lane to gain evidence; gap was 1 item, so the selector discarded little and the next spend moves to generation and test authoring",
   "perfect_visible_selected": 24,
   "perfect_visible_selected_hidden_pass": 24,
@@ -36,6 +53,13 @@
     "three_samples_with_repair": 0.1545,
     "delta_points": 7.28
   },
-  "artefacts": ["runs/p021-pool.jsonl", "runs/p021-graded.jsonl"],
-  "_source": "kernel output retrieved 2026-12-03T10:29Z; counts recomputed from the graded rows, not read from the kernel log"
+  "artefacts": [
+    "runs/p021-pool.jsonl",
+    "runs/p021-graded.jsonl"
+  ],
+  "_source": "kernel output retrieved 2026-12-03T10:29Z; counts recomputed from the graded rows, not read from the kernel log",
+  "verdict": "INVALID as a selector test; numbers are what the code did, not what the protocol asked",
+  "invalid_reason": "pool phase scored visible tests from the family test file and the grade phase passed the same file to the hidden grader; the bank has one tests directory and no holdout split, so 124 of 124 perfect-visible attempts passed the grade by construction",
+  "measured_not_finding": true,
+  "repaired": "tools/p021_runner.py now requires --visible-dir and --hidden-dir and refuses when they resolve to the same directory"
 }

@@ -83,5 +83,14 @@ for r in bad:
 rc2, out2 = run(bad, 'two-selected')
 fails += not check('two selected rows are refused', '2 selected rows' in out2, out2[-200:])
 
+
+# the split guard: visible and hidden must not resolve to the same directory
+_runner = Path(__file__).resolve().parents[1] / 'tools' / 'p021_runner.py'
+g = subprocess.run([sys.executable, str(_runner), 'pool', '--out', '/tmp/guardprobe',
+                    '--family-dir', '/nonexistent', '--visible-dir', '/tmp', '--hidden-dir', '/tmp'],
+                   capture_output=True, text=True)
+fails += not check('shared visible and hidden directory is refused',
+                   'same directory' in (g.stdout + g.stderr), (g.stdout + g.stderr)[-200:])
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)
