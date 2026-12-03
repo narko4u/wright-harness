@@ -46,7 +46,7 @@ def pool(args):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    fam = Path(args.bank_root) / 'bank' / args.family
+    fam = Path(args.family_dir) if args.family_dir else Path(args.bank_root) / 'bank' / args.family
     tasks = json.loads((fam / 'family.json').read_text())['tasks'][:args.limit]
     tok = AutoTokenizer.from_pretrained(args.model, revision=args.revision or None)
     model = AutoModelForCausalLM.from_pretrained(args.model, revision=args.revision or None,
@@ -93,7 +93,7 @@ def grade(args):
     if not pool_path.exists():
         print('refusing to grade: no pool file at %s' % pool_path)
         return 2
-    fam = Path(args.bank_root) / 'bank' / args.family
+    fam = Path(args.family_dir) if args.family_dir else Path(args.bank_root) / 'bank' / args.family
     tasks = {t['id']: t for t in json.loads((fam / 'family.json').read_text())['tasks']}
 
     items = [json.loads(line) for line in pool_path.read_text().splitlines() if line.strip()]
@@ -130,6 +130,7 @@ def main():
     p.add_argument('--out', required=True)
     p.add_argument('--bank-root', default='')
     p.add_argument('--family', default='bank-hard')
+    p.add_argument('--family-dir', default='', help='absolute path to a family directory; overrides bank-root')
     p.add_argument('--limit', type=int, default=110)
     p.add_argument('--pool', type=int, default=8)
     p.add_argument('--seed-base', type=int, default=1000)
@@ -144,6 +145,7 @@ def main():
     g.add_argument('--out', required=True)
     g.add_argument('--bank-root', default='')
     g.add_argument('--family', default='bank-hard')
+    g.add_argument('--family-dir', default='')
     g.add_argument('--pool', type=int, default=8)
     g.set_defaults(func=grade)
 
